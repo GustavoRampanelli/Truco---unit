@@ -1,0 +1,1774 @@
+fileFormatVersion: 2
+guid: 3c258835960954544a49a39245c544b2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2838573873100932315
+    second: 8BitDeck_BaralhoEspanhol_0
+  - first:
+      213: -8885247350055859460
+    second: 8BitDeck_BaralhoEspanhol_1
+  - first:
+      213: -7463625114099942991
+    second: 8BitDeck_BaralhoEspanhol_2
+  - first:
+      213: 1664972745027925960
+    second: 8BitDeck_BaralhoEspanhol_3
+  - first:
+      213: 6884586771512433029
+    second: 8BitDeck_BaralhoEspanhol_4
+  - first:
+      213: -8171075041326291543
+    second: 8BitDeck_BaralhoEspanhol_5
+  - first:
+      213: 7372366076751399305
+    second: 8BitDeck_BaralhoEspanhol_6
+  - first:
+      213: 6020568356843632573
+    second: 8BitDeck_BaralhoEspanhol_7
+  - first:
+      213: -6193900159904724089
+    second: 8BitDeck_BaralhoEspanhol_8
+  - first:
+      213: -1349957573942636562
+    second: 8BitDeck_BaralhoEspanhol_9
+  - first:
+      213: 6608380757722868945
+    second: 8BitDeck_BaralhoEspanhol_10
+  - first:
+      213: -1089436115262863712
+    second: 8BitDeck_BaralhoEspanhol_11
+  - first:
+      213: 6551417663516932469
+    second: 8BitDeck_BaralhoEspanhol_12
+  - first:
+      213: 5612581880297973728
+    second: 8BitDeck_BaralhoEspanhol_13
+  - first:
+      213: 1053433597557060407
+    second: 8BitDeck_BaralhoEspanhol_14
+  - first:
+      213: -3901841268608350855
+    second: 8BitDeck_BaralhoEspanhol_15
+  - first:
+      213: -2549827432078513744
+    second: 8BitDeck_BaralhoEspanhol_16
+  - first:
+      213: 8096026640255437536
+    second: 8BitDeck_BaralhoEspanhol_17
+  - first:
+      213: 4318068258000446495
+    second: 8BitDeck_BaralhoEspanhol_18
+  - first:
+      213: -3783385918415826488
+    second: 8BitDeck_BaralhoEspanhol_19
+  - first:
+      213: -8409184401023808043
+    second: 8BitDeck_BaralhoEspanhol_20
+  - first:
+      213: 4351428751779447587
+    second: 8BitDeck_BaralhoEspanhol_21
+  - first:
+      213: 4276966993512242708
+    second: 8BitDeck_BaralhoEspanhol_22
+  - first:
+      213: 6971998656733958620
+    second: 8BitDeck_BaralhoEspanhol_23
+  - first:
+      213: 119668857503529093
+    second: 8BitDeck_BaralhoEspanhol_24
+  - first:
+      213: -8659479538950354271
+    second: 8BitDeck_BaralhoEspanhol_25
+  - first:
+      213: -1845131018769736913
+    second: 8BitDeck_BaralhoEspanhol_26
+  - first:
+      213: -3554428011982766856
+    second: 8BitDeck_BaralhoEspanhol_27
+  - first:
+      213: -7838732017414042117
+    second: 8BitDeck_BaralhoEspanhol_28
+  - first:
+      213: 4353778946281302431
+    second: 8BitDeck_BaralhoEspanhol_29
+  - first:
+      213: 5394265484236818797
+    second: 8BitDeck_BaralhoEspanhol_30
+  - first:
+      213: 4923950832705505482
+    second: 8BitDeck_BaralhoEspanhol_31
+  - first:
+      213: 8404423629528456137
+    second: 8BitDeck_BaralhoEspanhol_32
+  - first:
+      213: 8397539253838980739
+    second: 8BitDeck_BaralhoEspanhol_33
+  - first:
+      213: -2168074022444314962
+    second: 8BitDeck_BaralhoEspanhol_34
+  - first:
+      213: 8873186476036019293
+    second: 8BitDeck_BaralhoEspanhol_35
+  - first:
+      213: 3089949373695724705
+    second: 8BitDeck_BaralhoEspanhol_36
+  - first:
+      213: -930385209682555683
+    second: 8BitDeck_BaralhoEspanhol_37
+  - first:
+      213: 4805465487343503429
+    second: 8BitDeck_BaralhoEspanhol_38
+  - first:
+      213: -5085410962564162389
+    second: 8BitDeck_BaralhoEspanhol_39
+  - first:
+      213: 2807237086073408087
+    second: 8BitDeck_BaralhoEspanhol_40
+  - first:
+      213: 7262274353801540746
+    second: 8BitDeck_BaralhoEspanhol_41
+  - first:
+      213: -5823221995130477739
+    second: 8BitDeck_BaralhoEspanhol_42
+  - first:
+      213: -3263384385772211741
+    second: 8BitDeck_BaralhoEspanhol_43
+  - first:
+      213: 9076657246708971623
+    second: 8BitDeck_BaralhoEspanhol_44
+  - first:
+      213: 7831397815152084378
+    second: 8BitDeck_BaralhoEspanhol_45
+  - first:
+      213: -1789768391177027472
+    second: 8BitDeck_BaralhoEspanhol_46
+  - first:
+      213: 7338111586481869424
+    second: 8BitDeck_BaralhoEspanhol_47
+  - first:
+      213: -1856355636557290015
+    second: 8BitDeck_BaralhoEspanhol_48
+  - first:
+      213: 3817048649969664775
+    second: 8BitDeck_BaralhoEspanhol_49
+  - first:
+      213: 5851465539928359390
+    second: 8BitDeck_BaralhoEspanhol_50
+  - first:
+      213: 2416760301047664285
+    second: 8BitDeck_BaralhoEspanhol_51
+  - first:
+      213: 1449862142181289404
+    second: 8BitDeck_BaralhoEspanhol_52
+  - first:
+      213: -5554479950616808386
+    second: 8BitDeck_BaralhoEspanhol_53
+  - first:
+      213: 6518057516556712947
+    second: 8BitDeck_BaralhoEspanhol_54
+  - first:
+      213: -5737633497630515771
+    second: 8BitDeck_BaralhoEspanhol_55
+  - first:
+      213: -143475361985238937
+    second: 8BitDeck_BaralhoEspanhol_56
+  - first:
+      213: -8357898539468134691
+    second: 8BitDeck_BaralhoEspanhol_57
+  - first:
+      213: 3186653614309941179
+    second: 8BitDeck_BaralhoEspanhol_58
+  - first:
+      213: 3380151252033219805
+    second: 8BitDeck_BaralhoEspanhol_59
+  - first:
+      213: 6980378911206908020
+    second: 8BitDeck_BaralhoEspanhol_60
+  - first:
+      213: -4154786611989017783
+    second: 8BitDeck_BaralhoEspanhol_61
+  - first:
+      213: 2569709151654313915
+    second: 8BitDeck_BaralhoEspanhol_62
+  - first:
+      213: 7837530301540068455
+    second: 8BitDeck_BaralhoEspanhol_63
+  - first:
+      213: -8243308657671420657
+    second: 8BitDeck_BaralhoEspanhol_64
+  - first:
+      213: -4194706654907124013
+    second: 8BitDeck_BaralhoEspanhol_65
+  - first:
+      213: 4842756954570139093
+    second: 8BitDeck_BaralhoEspanhol_66
+  - first:
+      213: 3134587794081950651
+    second: 8BitDeck_BaralhoEspanhol_67
+  - first:
+      213: -5919069428095482151
+    second: 8BitDeck_BaralhoEspanhol_68
+  - first:
+      213: -170254488246859004
+    second: 8BitDeck_BaralhoEspanhol_69
+  - first:
+      213: 9087708950447428528
+    second: 8BitDeck_BaralhoEspanhol_70
+  - first:
+      213: 1861981110493409836
+    second: 8BitDeck_BaralhoEspanhol_71
+  - first:
+      213: 3335907889316238723
+    second: 8BitDeck_BaralhoEspanhol_72
+  - first:
+      213: 5509474282215120500
+    second: 8BitDeck_BaralhoEspanhol_73
+  - first:
+      213: 2995152310377261916
+    second: 8BitDeck_BaralhoEspanhol_74
+  - first:
+      213: 3706764324236060737
+    second: 8BitDeck_BaralhoEspanhol_75
+  - first:
+      213: -775810112497134447
+    second: 8BitDeck_BaralhoEspanhol_76
+  - first:
+      213: -8124312869233169226
+    second: 8BitDeck_BaralhoEspanhol_77
+  - first:
+      213: -779551341134653261
+    second: 8BitDeck_BaralhoEspanhol_78
+  - first:
+      213: 1493679267268742891
+    second: 8BitDeck_BaralhoEspanhol_79
+  - first:
+      213: -3290625171055357488
+    second: 8BitDeck_BaralhoEspanhol_80
+  - first:
+      213: -7061874199635087322
+    second: 8BitDeck_BaralhoEspanhol_81
+  - first:
+      213: -5627675487621070112
+    second: 8BitDeck_BaralhoEspanhol_82
+  - first:
+      213: 8679057792306807083
+    second: 8BitDeck_BaralhoEspanhol_83
+  - first:
+      213: 3203933508628458524
+    second: 8BitDeck_BaralhoEspanhol_84
+  - first:
+      213: -5149503992018504286
+    second: 8BitDeck_BaralhoEspanhol_85
+  - first:
+      213: -4524775873990121305
+    second: 8BitDeck_BaralhoEspanhol_86
+  - first:
+      213: 2464538767313322873
+    second: 8BitDeck_BaralhoEspanhol_87
+  - first:
+      213: 3482765324261666946
+    second: 8BitDeck_BaralhoEspanhol_88
+  - first:
+      213: -4637707340637268996
+    second: 8BitDeck_BaralhoEspanhol_89
+  - first:
+      213: 5100605323195084792
+    second: 8BitDeck_BaralhoEspanhol_90
+  - first:
+      213: -3485480675457944486
+    second: 8BitDeck_BaralhoEspanhol_91
+  - first:
+      213: -8949651303183303600
+    second: 8BitDeck_BaralhoEspanhol_92
+  - first:
+      213: 1898694024343162222
+    second: 8BitDeck_BaralhoEspanhol_93
+  - first:
+      213: 3029417245839641580
+    second: 8BitDeck_BaralhoEspanhol_94
+  - first:
+      213: -3259269192457309010
+    second: 8BitDeck_BaralhoEspanhol_95
+  - first:
+      213: 8948281900701777158
+    second: 8BitDeck_BaralhoEspanhol_96
+  - first:
+      213: -5221228549313932831
+    second: 8BitDeck_BaralhoEspanhol_97
+  - first:
+      213: -8400087519684385773
+    second: 8BitDeck_BaralhoEspanhol_98
+  - first:
+      213: -8339376644094912309
+    second: 8BitDeck_BaralhoEspanhol_99
+  - first:
+      213: 422695106974840394
+    second: 8BitDeck_BaralhoEspanhol_100
+  - first:
+      213: 1150558080243708902
+    second: 8BitDeck_BaralhoEspanhol_101
+  - first:
+      213: 8723561223644288745
+    second: 8BitDeck_BaralhoEspanhol_102
+  - first:
+      213: 7253711946979198522
+    second: 8BitDeck_BaralhoEspanhol_103
+  - first:
+      213: -1373232434027203669
+    second: 8BitDeck_BaralhoEspanhol_104
+  - first:
+      213: 7546754612165340211
+    second: 8BitDeck_BaralhoEspanhol_105
+  - first:
+      213: -5217767562657294147
+    second: 8BitDeck_BaralhoEspanhol_106
+  - first:
+      213: 6190388290746828473
+    second: 8BitDeck_BaralhoEspanhol_107
+  - first:
+      213: 131801001782722023
+    second: 8BitDeck_BaralhoEspanhol_108
+  - first:
+      213: 6767505883969260647
+    second: 8BitDeck_BaralhoEspanhol_109
+  - first:
+      213: -7369632104075555487
+    second: 8BitDeck_BaralhoEspanhol_110
+  - first:
+      213: 653666278849470015
+    second: 8BitDeck_BaralhoEspanhol_111
+  - first:
+      213: 2313805320653794925
+    second: 8BitDeck_BaralhoEspanhol_112
+  - first:
+      213: 6267960301234822695
+    second: 8BitDeck_BaralhoEspanhol_113
+  - first:
+      213: -7667603485566786465
+    second: 8BitDeck_BaralhoEspanhol_114
+  - first:
+      213: -7036625119626741143
+    second: 8BitDeck_BaralhoEspanhol_115
+  - first:
+      213: -7451747785101773479
+    second: 8BitDeck_BaralhoEspanhol_116
+  - first:
+      213: 5874786794690139036
+    second: 8BitDeck_BaralhoEspanhol_117
+  - first:
+      213: -5891428781887386739
+    second: 8BitDeck_BaralhoEspanhol_118
+  - first:
+      213: -4889206452556023576
+    second: 8BitDeck_BaralhoEspanhol_119
+  - first:
+      213: 7192361533401022017
+    second: 8BitDeck_BaralhoEspanhol_120
+  - first:
+      213: 659276473603260406
+    second: 8BitDeck_BaralhoEspanhol_121
+  - first:
+      213: -8949347721544890055
+    second: 8BitDeck_BaralhoEspanhol_122
+  - first:
+      213: -1550119692581045687
+    second: 8BitDeck_BaralhoEspanhol_123
+  - first:
+      213: 7597749617856092239
+    second: 8BitDeck_BaralhoEspanhol_124
+  - first:
+      213: -3127788090952128575
+    second: 8BitDeck_BaralhoEspanhol_125
+  - first:
+      213: -785714621077586365
+    second: 8BitDeck_BaralhoEspanhol_126
+  - first:
+      213: -1003426724349887060
+    second: 8BitDeck_BaralhoEspanhol_127
+  - first:
+      213: -1319142700733020028
+    second: 8BitDeck_BaralhoEspanhol_128
+  - first:
+      213: -6254132906407073471
+    second: 8BitDeck_BaralhoEspanhol_129
+  - first:
+      213: 4342697581019427288
+    second: 8BitDeck_BaralhoEspanhol_130
+  - first:
+      213: -2456654884271795986
+    second: 8BitDeck_BaralhoEspanhol_131
+  - first:
+      213: 9126343012166739370
+    second: 8BitDeck_BaralhoEspanhol_132
+  - first:
+      213: 4583025755550511455
+    second: 8BitDeck_BaralhoEspanhol_133
+  - first:
+      213: 8155916311457542320
+    second: 8BitDeck_BaralhoEspanhol_134
+  - first:
+      213: 6577971694085980738
+    second: 8BitDeck_BaralhoEspanhol_135
+  - first:
+      213: -6513926423106886620
+    second: 8BitDeck_BaralhoEspanhol_136
+  - first:
+      213: -1402611690751470958
+    second: 8BitDeck_BaralhoEspanhol_137
+  - first:
+      213: -6652920902332624510
+    second: 8BitDeck_BaralhoEspanhol_138
+  - first:
+      213: -687262423414544881
+    second: 8BitDeck_BaralhoEspanhol_139
+  - first:
+      213: -7083790778426668527
+    second: 8BitDeck_BaralhoEspanhol_140
+  - first:
+      213: -7812333608898821401
+    second: 8BitDeck_BaralhoEspanhol_141
+  - first:
+      213: 2919346966006230905
+    second: 8BitDeck_BaralhoEspanhol_142
+  - first:
+      213: -1531776903989723412
+    second: 8BitDeck_BaralhoEspanhol_143
+  - first:
+      213: -7510288745599134880
+    second: 8BitDeck_BaralhoEspanhol_144
+  - first:
+      213: 963148384909356781
+    second: 8BitDeck_BaralhoEspanhol_145
+  - first:
+      213: -3791774441589255453
+    second: 8BitDeck_BaralhoEspanhol_146
+  - first:
+      213: -4967827905124762257
+    second: 8BitDeck_BaralhoEspanhol_147
+  - first:
+      213: -2852735388484233950
+    second: 8BitDeck_BaralhoEspanhol_148
+  - first:
+      213: 8257368527255869142
+    second: 8BitDeck_BaralhoEspanhol_149
+  - first:
+      213: -49498931035327675
+    second: 8BitDeck_BaralhoEspanhol_150
+  - first:
+      213: 5967780970153521858
+    second: 8BitDeck_BaralhoEspanhol_151
+  - first:
+      213: 6616844475045056119
+    second: 8BitDeck_BaralhoEspanhol_152
+  - first:
+      213: -1594513005378868508
+    second: 8BitDeck_BaralhoEspanhol_153
+  - first:
+      213: 7989364521173594599
+    second: 8BitDeck_BaralhoEspanhol_154
+  - first:
+      213: -656408910074647076
+    second: 8BitDeck_BaralhoEspanhol_155
+  - first:
+      213: -5262295122484669984
+    second: 8BitDeck_BaralhoEspanhol_156
+  - first:
+      213: 4962659078726098293
+    second: 8BitDeck_BaralhoEspanhol_157
+  - first:
+      213: -6327919058562513215
+    second: 8BitDeck_BaralhoEspanhol_158
+  - first:
+      213: 2817371612655198808
+    second: 8BitDeck_BaralhoEspanhol_159
+  - first:
+      213: -8880765374441246113
+    second: 8BitDeck_BaralhoEspanhol_160
+  - first:
+      213: 2287106777012755669
+    second: 8BitDeck_BaralhoEspanhol_161
+  - first:
+      213: 2753196973758841854
+    second: 8BitDeck_BaralhoEspanhol_162
+  - first:
+      213: -5938869864578029172
+    second: 8BitDeck_BaralhoEspanhol_163
+  - first:
+      213: 3286162369080335349
+    second: 8BitDeck_BaralhoEspanhol_164
+  - first:
+      213: -4137338882654727118
+    second: 8BitDeck_BaralhoEspanhol_165
+  - first:
+      213: 1964152210728760586
+    second: 8BitDeck_BaralhoEspanhol_166
+  - first:
+      213: -973283015202605011
+    second: 8BitDeck_BaralhoEspanhol_167
+  - first:
+      213: 1138485025937192143
+    second: 8BitDeck_BaralhoEspanhol_168
+  - first:
+      213: 6978820898214916828
+    second: 8BitDeck_BaralhoEspanhol_169
+  - first:
+      213: -761447474109630472
+    second: 8BitDeck_BaralhoEspanhol_170
+  - first:
+      213: 4644551356167593161
+    second: 8BitDeck_BaralhoEspanhol_171
+  - first:
+      213: -7273441410991694925
+    second: 8BitDeck_BaralhoEspanhol_172
+  - first:
+      213: 6811349801321880956
+    second: 8BitDeck_BaralhoEspanhol_173
+  - first:
+      213: 784660307985908944
+    second: 8BitDeck_BaralhoEspanhol_174
+  - first:
+      213: 2463157168066859532
+    second: 8BitDeck_BaralhoEspanhol_175
+  - first:
+      213: -7836831759721286433
+    second: 8BitDeck_BaralhoEspanhol_176
+  - first:
+      213: -7639145843926303065
+    second: 8BitDeck_BaralhoEspanhol_177
+  - first:
+      213: -3140622067984963876
+    second: 8BitDeck_BaralhoEspanhol_178
+  - first:
+      213: 2632957584381655057
+    second: 8BitDeck_BaralhoEspanhol_179
+  - first:
+      213: -2626749063535785440
+    second: 8BitDeck_BaralhoEspanhol_180
+  - first:
+      213: 6908568393008524404
+    second: 8BitDeck_BaralhoEspanhol_181
+  - first:
+      213: 794798458607640815
+    second: 8BitDeck_BaralhoEspanhol_182
+  - first:
+      213: 1853705414798792754
+    second: 8BitDeck_BaralhoEspanhol_183
+  - first:
+      213: -1500393971165466475
+    second: 8BitDeck_BaralhoEspanhol_184
+  - first:
+      213: 1059410161641829843
+    second: 8BitDeck_BaralhoEspanhol_185
+  - first:
+      213: -2163756056638891429
+    second: 8BitDeck_BaralhoEspanhol_186
+  - first:
+      213: -368030130650232934
+    second: 8BitDeck_BaralhoEspanhol_187
+  - first:
+      213: 3878105200340641971
+    second: 8BitDeck_BaralhoEspanhol_188
+  - first:
+      213: -7169699617837179474
+    second: 8BitDeck_BaralhoEspanhol_189
+  - first:
+      213: -4171475458423098407
+    second: 8BitDeck_BaralhoEspanhol_190
+  - first:
+      213: -1258184340392936490
+    second: 8BitDeck_BaralhoEspanhol_191
+  - first:
+      213: -3067307280572211539
+    second: 8BitDeck_BaralhoEspanhol_192
+  - first:
+      213: -437873845971409279
+    second: 8BitDeck_BaralhoEspanhol_193
+  - first:
+      213: -8100741362298873699
+    second: 8BitDeck_BaralhoEspanhol_194
+  - first:
+      213: -8539251455195756697
+    second: 8BitDeck_BaralhoEspanhol_195
+  - first:
+      213: 7815930972862067546
+    second: 8BitDeck_BaralhoEspanhol_196
+  - first:
+      213: -1969529844384634999
+    second: 8BitDeck_BaralhoEspanhol_197
+  - first:
+      213: 4236549660975034944
+    second: 8BitDeck_BaralhoEspanhol_198
+  - first:
+      213: 7260425413494087086
+    second: 8BitDeck_BaralhoEspanhol_199
+  - first:
+      213: -8141941859844653286
+    second: 8BitDeck_BaralhoEspanhol_200
+  - first:
+      213: 1035756664872374629
+    second: 8BitDeck_BaralhoEspanhol_201
+  - first:
+      213: -179032180316348952
+    second: 8BitDeck_BaralhoEspanhol_202
+  - first:
+      213: -3316937944431635581
+    second: 8BitDeck_BaralhoEspanhol_203
+  - first:
+      213: 8899724003310139998
+    second: 8BitDeck_BaralhoEspanhol_204
+  - first:
+      213: 5095378230858535902
+    second: 8BitDeck_BaralhoEspanhol_205
+  - first:
+      213: -5772058332885527160
+    second: 8BitDeck_BaralhoEspanhol_206
+  - first:
+      213: 2721351077329885727
+    second: 8BitDeck_BaralhoEspanhol_207
+  - first:
+      213: 1504843857203070669
+    second: 8BitDeck_BaralhoEspanhol_208
+  - first:
+      213: -6533452848278415941
+    second: 8BitDeck_BaralhoEspanhol_209
+  - first:
+      213: -5068208379380528843
+    second: 8BitDeck_BaralhoEspanhol_210
+  - first:
+      213: 3985874532711791687
+    second: 8BitDeck_BaralhoEspanhol_211
+  - first:
+      213: -890577753502231916
+    second: 8BitDeck_BaralhoEspanhol_212
+  - first:
+      213: 7513436968424713024
+    second: 8BitDeck_BaralhoEspanhol_213
+  - first:
+      213: -4151077911938687523
+    second: 8BitDeck_BaralhoEspanhol_214
+  - first:
+      213: -3029976665721643710
+    second: 8BitDeck_BaralhoEspanhol_215
+  - first:
+      213: 3463638073820435019
+    second: 8BitDeck_BaralhoEspanhol_216
+  - first:
+      213: 6696498668463516070
+    second: 8BitDeck_BaralhoEspanhol_217
+  - first:
+      213: 2050068017990626862
+    second: 8BitDeck_BaralhoEspanhol_218
+  - first:
+      213: 2016185069136450965
+    second: 8BitDeck_BaralhoEspanhol_219
+  - first:
+      213: -3639471805909860684
+    second: 8BitDeck_BaralhoEspanhol_220
+  - first:
+      213: 3295446919186547732
+    second: 8BitDeck_BaralhoEspanhol_221
+  - first:
+      213: 3361563190744547742
+    second: 8BitDeck_BaralhoEspanhol_222
+  - first:
+      213: 2866111022741717079
+    second: 8BitDeck_BaralhoEspanhol_223
+  - first:
+      213: -3143607487171395228
+    second: 8BitDeck_BaralhoEspanhol_224
+  - first:
+      213: 8529029955640292392
+    second: 8BitDeck_BaralhoEspanhol_225
+  - first:
+      213: 6272810143900603382
+    second: 8BitDeck_BaralhoEspanhol_226
+  - first:
+      213: -4859891052174054298
+    second: 8BitDeck_BaralhoEspanhol_227
+  - first:
+      213: -3292821267779002902
+    second: 8BitDeck_BaralhoEspanhol_228
+  - first:
+      213: 1417904874942301765
+    second: 8BitDeck_BaralhoEspanhol_229
+  - first:
+      213: 4689889527959184763
+    second: 8BitDeck_BaralhoEspanhol_230
+  - first:
+      213: -6156857029645807046
+    second: 8BitDeck_BaralhoEspanhol_231
+  - first:
+      213: -8238857258372244632
+    second: 8BitDeck_BaralhoEspanhol_232
+  - first:
+      213: -2864292026072480524
+    second: 8BitDeck_BaralhoEspanhol_233
+  - first:
+      213: 2058794090957906045
+    second: 8BitDeck_BaralhoEspanhol_234
+  - first:
+      213: 7321260486136996154
+    second: 8BitDeck_BaralhoEspanhol_235
+  - first:
+      213: 4880419401689013859
+    second: 8BitDeck_BaralhoEspanhol_236
+  - first:
+      213: -4256356741607483016
+    second: 8BitDeck_BaralhoEspanhol_237
+  - first:
+      213: 6473403392590727432
+    second: 8BitDeck_BaralhoEspanhol_238
+  - first:
+      213: 2119737691466745131
+    second: 8BitDeck_BaralhoEspanhol_239
+  - first:
+      213: -2103035581777085676
+    second: 8BitDeck_BaralhoEspanhol_240
+  - first:
+      213: -6160121240759105077
+    second: 8BitDeck_BaralhoEspanhol_241
+  - first:
+      213: -3481124589983846951
+    second: 8BitDeck_BaralhoEspanhol_242
+  - first:
+      213: -7589133340819022457
+    second: 8BitDeck_BaralhoEspanhol_243
+  - first:
+      213: -6739950787525609169
+    second: 8BitDeck_BaralhoEspanhol_244
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BASTOS_1
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 570
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d130e1fbde41c046aff83106a84b233
+      internalID: -1564856018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BASTOS_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 570
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67f852fd4db9cf5479775bc3e5070ca4
+      internalID: 1462568175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BASTOS_3
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 570
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93e40a527c1d95f459e99ff810f52f01
+      internalID: 83722338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BASTOS_4
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 570
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8b03a571f04bc146a1d8cacaa733a61
+      internalID: 1912340809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BASTOS_5
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 570
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f760315d24ffe804dbf4dba547818473
+      internalID: -1917323852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BASTOS_6
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 570
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74fd2541626eb124ea9025687b10aff4
+      internalID: 411723004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BASTOS_7
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 570
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a525724bb0de4f644a35ba1c2ca0bfd9
+      internalID: -81653713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BASTOS_10
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 570
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74115cb6b19e9514fa2480bcd3821ff3
+      internalID: -1740730530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BASTOS_11
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 570
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41b773fe936e564418188a52564eb2bd
+      internalID: 1005655133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BASTOS_12
+      rect:
+        serializedVersion: 2
+        x: 1562
+        y: 570
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a8864701055c8d4f9252e5cbd6c4a07
+      internalID: 1409683624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COPAS_1
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 380
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ecbf07873b6b144a90a998e33e7781b
+      internalID: 1389384659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COPAS_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 380
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfa19d145b6ce104f94b8dfa993c783d
+      internalID: -1165062688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COPAS_3
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 380
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cec124ffd53706a4aa7296b71dd9d64a
+      internalID: 1905986314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COPAS_4
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 380
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 259f8bca4b4cd894db1fd474accac42c
+      internalID: 1634556213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COPAS_5
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 380
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34464794bd889154caa0d4c83275afc5
+      internalID: -1967568637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COPAS_6
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 380
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfe4c330a380cb34c8966f2f3b4b0aec
+      internalID: 561791932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COPAS_7
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 380
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 941f4e636825b7240a79e4f90e8802e6
+      internalID: 1229806507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COPAS_10
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 380
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bda3bdfeca4434046a4ef6b907cbbffb
+      internalID: -801679859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COPAS_11
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 380
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd5927d1d00909d4c9dfbf9c4e225352
+      internalID: -1404993546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COPAS_12
+      rect:
+        serializedVersion: 2
+        x: 1562
+        y: 380
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d6065d3c074bf64096dd3181b2528ff
+      internalID: 500331664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OROS_1
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 190
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08a578b1e3656a64a9a6ac379caa079c
+      internalID: -723570235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OROS_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 190
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5fa5ed85fcaa634cb8c92c820915015
+      internalID: -1721577788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OROS_3
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 190
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 988deab4cea4a2844a03d4cb8bd53772
+      internalID: -1276266923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OROS_4
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 190
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7967b9645d656a42bc2c8860c107488
+      internalID: 1095600940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OROS_5
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 190
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be4aa239c03fe494190d6eed1bd1f3a4
+      internalID: -903471185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OROS_6
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 190
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0445248345326748afb2a126eac100b
+      internalID: -1697640702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OROS_7
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 190
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 230caa98c6f74c74b98cb09b677070c7
+      internalID: -708507833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OROS_10
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 190
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc2f793f20b300346aefb978961f7065
+      internalID: 432816618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OROS_11
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 190
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4abb935be1f47d24e8a4abfc8a7bff77
+      internalID: -1599765388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OROS_12
+      rect:
+        serializedVersion: 2
+        x: 1562
+        y: 190
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9ab5d7c7906a65459e088f2be14bdce
+      internalID: 1311990083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ESPADAS_1
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 0
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73a479db5d2378649952632bfaae7109
+      internalID: -645945540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ESPADAS_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53978acb313f6fd44a89798e09a6099f
+      internalID: 377762838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ESPADAS_3
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 0
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21a724b53889a574a9b50de47352aeb0
+      internalID: 577120180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ESPADAS_4
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 0
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cad17b21c4f9a5a4d8ea6ccad904eca0
+      internalID: -146613372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ESPADAS_5
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 0
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 372d6cf2bad36ee418de395dd38758b9
+      internalID: 842892628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ESPADAS_6
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 0
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6ad553c29710c244866ffe90873cfcd
+      internalID: 1423503472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ESPADAS_7
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 0
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e55a37c28f842124a85ce903d0bbda18
+      internalID: 1740738225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ESPADAS_10
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 0
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57849862a78727f4da1cb76cecf58efe
+      internalID: -306065932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ESPADAS_11
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 0
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 523a1e94ad0d39849a3d82db27aa3858
+      internalID: 81515820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ESPADAS_12
+      rect:
+        serializedVersion: 2
+        x: 1562
+        y: 0
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfdb069fe01d4a24286d5a7f65346ac7
+      internalID: -93212882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 89967a5da6d392643aa3b5877de49527
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BASTOS_1: -1564856018
+      BASTOS_10: -1740730530
+      BASTOS_11: 1005655133
+      BASTOS_12: 1409683624
+      BASTOS_2: 1462568175
+      BASTOS_3: 83722338
+      BASTOS_4: 1912340809
+      BASTOS_5: -1917323852
+      BASTOS_6: 411723004
+      BASTOS_7: -81653713
+      COPAS_1: 1389384659
+      COPAS_10: -801679859
+      COPAS_11: -1404993546
+      COPAS_12: 500331664
+      COPAS_2: -1165062688
+      COPAS_3: 1905986314
+      COPAS_4: 1634556213
+      COPAS_5: -1967568637
+      COPAS_6: 561791932
+      COPAS_7: 1229806507
+      ESPADAS_1: -645945540
+      ESPADAS_10: -306065932
+      ESPADAS_11: 81515820
+      ESPADAS_12: -93212882
+      ESPADAS_2: 377762838
+      ESPADAS_3: 577120180
+      ESPADAS_4: -146613372
+      ESPADAS_5: 842892628
+      ESPADAS_6: 1423503472
+      ESPADAS_7: 1740738225
+      OROS_1: -723570235
+      OROS_10: 432816618
+      OROS_11: -1599765388
+      OROS_12: 1311990083
+      OROS_2: -1721577788
+      OROS_3: -1276266923
+      OROS_4: 1095600940
+      OROS_5: -903471185
+      OROS_6: -1697640702
+      OROS_7: -708507833
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,8 @@
+﻿<Solution>
+  <Project Path="Truco.Presentation.csproj" />
+  <Project Path="Truco.Roguelike.csproj" />
+  <Project Path="Truco.Editor.csproj" />
+  <Project Path="Truco.Tests.EditMode.csproj" />
+  <Project Path="Truco.Core.csproj" />
+  <Project Path="Unity.2D.Welcome.csproj" />
+</Solution>

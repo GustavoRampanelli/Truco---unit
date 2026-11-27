@@ -1,0 +1,23 @@
+{
+  "name": "Truco.Editor",
+  "rootNamespace": "Truco.Editor",
+  "references": [
+    "Unity.2D.Sprite.Editor",
+    "Truco.Presentation",
+    "Truco.Core",
+    "Truco.Roguelike",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -1,0 +1,158 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95b04b754c0097344a04dbc623e45113, type: 3}
+  m_Name: CardSpriteDatabase
+  m_EditorClassIdentifier: Truco.Presentation::Truco.Presentation.CardSpriteDatabase
+  _cardSprites:
+  - Suit: 3
+    Value: 10
+    Sprite: {fileID: -306065932, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 3
+    Value: 7
+    Sprite: {fileID: 1740738225, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 3
+    Value: 11
+    Sprite: {fileID: 81515820, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 2
+    Value: 10
+    Sprite: {fileID: 432816618, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 3
+    Value: 4
+    Sprite: {fileID: -146613372, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 1
+    Value: 5
+    Sprite: {fileID: -1967568637, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 1
+    Value: 11
+    Sprite: {fileID: -1404993546, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 1
+    Value: 3
+    Sprite: {fileID: 1905986314, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 3
+    Value: 3
+    Sprite: {fileID: 577120180, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 3
+    Value: 1
+    Sprite: {fileID: -645945540, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 0
+    Value: 6
+    Sprite: {fileID: 411723004, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 1
+    Value: 7
+    Sprite: {fileID: 1229806507, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 1
+    Value: 1
+    Sprite: {fileID: 1389384659, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 0
+    Value: 7
+    Sprite: {fileID: -81653713, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 1
+    Value: 2
+    Sprite: {fileID: -1165062688, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 0
+    Value: 1
+    Sprite: {fileID: -1564856018, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 1
+    Value: 4
+    Sprite: {fileID: 1634556213, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 1
+    Value: 10
+    Sprite: {fileID: -801679859, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 2
+    Value: 4
+    Sprite: {fileID: 1095600940, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 2
+    Value: 5
+    Sprite: {fileID: -903471185, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 0
+    Value: 11
+    Sprite: {fileID: 1005655133, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 0
+    Value: 12
+    Sprite: {fileID: 1409683624, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 0
+    Value: 3
+    Sprite: {fileID: 83722338, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 2
+    Value: 12
+    Sprite: {fileID: 1311990083, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 3
+    Value: 5
+    Sprite: {fileID: 842892628, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 3
+    Value: 2
+    Sprite: {fileID: 377762838, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 3
+    Value: 6
+    Sprite: {fileID: 1423503472, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 0
+    Value: 10
+    Sprite: {fileID: -1740730530, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 2
+    Value: 2
+    Sprite: {fileID: -1721577788, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 2
+    Value: 11
+    Sprite: {fileID: -1599765388, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 2
+    Value: 3
+    Sprite: {fileID: -1276266923, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 2
+    Value: 7
+    Sprite: {fileID: -708507833, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 3
+    Value: 12
+    Sprite: {fileID: -93212882, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 0
+    Value: 4
+    Sprite: {fileID: 1912340809, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 1
+    Value: 12
+    Sprite: {fileID: 500331664, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 0
+    Value: 5
+    Sprite: {fileID: -1917323852, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 2
+    Value: 1
+    Sprite: {fileID: -723570235, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 1
+    Value: 6
+    Sprite: {fileID: 561791932, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 2
+    Value: 6
+    Sprite: {fileID: -1697640702, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  - Suit: 0
+    Value: 2
+    Sprite: {fileID: 1462568175, guid: 3c258835960954544a49a39245c544b2, type: 3}
+  _jokerSprites:
+  - JokerId: joker_argentino
+    Sprite: {fileID: 21300000, guid: 79df29932f61ffa43a02340bd3a8eb89, type: 3}
+  - JokerId: joker_banana
+    Sprite: {fileID: 21300000, guid: 885954d58426a2642be6094693cb9aca, type: 3}
+  - JokerId: joker_cherries
+    Sprite: {fileID: 21300000, guid: 5e62571acda93744ba10d766aff374ec, type: 3}
+  - JokerId: joker_jimbo_1
+    Sprite: {fileID: 21300000, guid: a35e286cf05a3eb44acaaedd64739d95, type: 3}
+  - JokerId: joker_jimbo_2
+    Sprite: {fileID: 21300000, guid: d863cca72978f3e4e8d7313b297f5535, type: 3}
+  - JokerId: joker_0
+    Sprite: {fileID: 21300000, guid: 2989fe836b1bf2e428490d862e990db9, type: 3}
+  - JokerId: joker_1
+    Sprite: {fileID: 21300000, guid: 33d20cae9a75c644a898db13e3ece9e1, type: 3}
+  - JokerId: joker_2
+    Sprite: {fileID: 21300000, guid: a52f70cbf604f0845b89af3336f8bda4, type: 3}
+  - JokerId: joker_3
+    Sprite: {fileID: 21300000, guid: 2ce139ac93e0e694aa5f673bdc41e6a1, type: 3}
+  - JokerId: joker_4
+    Sprite: {fileID: 21300000, guid: df13063b06cf68940bb484a0546521ce, type: 3}
+  _cardBack: {fileID: 21300000, guid: 921b427312159544483b44f2281b67b1, type: 3}
+  _tableTexture: {fileID: 21300000, guid: c119e592f178e354ca5ca38c43573cc1, type: 3}
