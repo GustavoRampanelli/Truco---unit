@@ -29,6 +29,8 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _EdgeChromatic: 0.08
+    - _GrainStrength: 0.045
     - _GrilleStrength: 0.06
     - _ScanlineCount: 270
     - _ScanlineIntensity: 0.14

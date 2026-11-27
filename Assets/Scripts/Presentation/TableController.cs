@@ -88,6 +88,11 @@ namespace Truco.Presentation
         [SerializeField] private TMP_Text _handStakeText;
         [SerializeField] private TMP_Text _envidoPreviewText;
 
+        [Header("Juice & Callouts")]
+        [SerializeField] private RectTransform _shakeRoot;
+        [SerializeField] private GameObject _bigCalloutPanel;
+        [SerializeField] private TMP_Text _bigCalloutText;
+
         [Header("Match End")]
         [SerializeField] private GameObject _matchEndPanel;
         [SerializeField] private TMP_Text _matchEndTitle;
@@ -107,6 +112,7 @@ namespace Truco.Presentation
         private bool _waitingForBetResponse;
         private bool _waitingForEnvidoResponse;
         private bool _envidoCalled;
+        private EnvidoCallType _pendingEnvidoCallType;
         private Image[] _trickSlotsPlayer;
         private Image[] _trickSlotsOpponent;
         private Coroutine _aiCoroutine;
@@ -179,11 +185,11 @@ namespace Truco.Presentation
             {
                 var emptyGo = new GameObject("NoJokersText");
                 emptyGo.transform.SetParent(_activeJokersContainer, false);
-                emptyGo.AddComponent<RectTransform>().sizeDelta = new Vector2(260, 48);
+                emptyGo.AddComponent<RectTransform>().sizeDelta = new Vector2(280, 56);
                 var tmp = emptyGo.AddComponent<TextMeshProUGUI>();
                 tmp.text = "Nenhum curinga equipado\n(visite a Loja do Boteco)";
-                tmp.fontSize = 13;
-                tmp.color = new Color(0.65f, 0.70f, 0.78f, 0.85f);
+                tmp.fontSize = 15;
+                tmp.color = new Color(0.86f, 0.82f, 0.72f, 0.92f);
                 tmp.alignment = TextAlignmentOptions.Left;
                 return;
             }
@@ -229,17 +235,16 @@ namespace Truco.Presentation
             for (int i = 0; i < 3 && i < shuffled.Count; i++) _playerHand.Add(shuffled[i]);
             for (int i = 3; i < 6 && i < shuffled.Count; i++) _opponentHand.Add(shuffled[i]);
 
+            _playerTurn = _matchState.IsPlayerMano;
             ClearTrickSlots();
             RebuildPlayerHandUI();
             UpdateOpponentHandVisual();
-            UpdateActionButtons();
-
-            _playerTurn = _matchState.IsPlayerMano;
             UpdateManoIndicator();
             UpdateTurnIndicator();
             UpdateStakeIndicator();
             UpdateActiveVazaHighlight();
             UpdateModifiersBox();
+            UpdateActionButtons();
 
             if (!_playerTurn)
             {
@@ -260,13 +265,13 @@ namespace Truco.Presentation
             for (int i = 0; i < _playerHand.Count; i++)
             {
                 var go = Instantiate(_cardPrefab, _playerHandContainer);
-                // Fan tilt (-6, 0, +6 deg)
+                // Larger presence (+25%) + fan arc
                 float mid = (_playerHand.Count - 1) * 0.5f;
                 float offset = i - mid;
-                go.transform.localEulerAngles = new Vector3(0, 0, -offset * 6f);
                 var cv = go.GetComponent<CardView>();
                 if (cv != null)
                 {
+                    cv.SetHandPose(1.25f, new Vector3(0, 0, -offset * 8.5f));
                     cv.Setup(_playerHand[i], _spriteDb, true);
                     cv.SetInteractable(true);
                     cv.OnClicked += OnPlayerCardClicked;
@@ -575,7 +580,7 @@ namespace Truco.Presentation
             ShowSpeech("¡FLOR!");
 
             var response = _ai.RespondToEnvido(_opponentHand, EnvidoCallType.Flor);
-            StartCoroutine(ProcessEnvidoResponse(response, EnvidoCallType.Flor, 4));
+            StartCoroutine(ProcessEnvidoResponse(response, EnvidoCallType.Flor, 3));
         }
 
         private IEnumerator ProcessEnvidoResponse(EnvidoResponseType response, EnvidoCallType call, int basePoints)
@@ -588,8 +593,12 @@ namespace Truco.Presentation
                 int pts = call == EnvidoCallType.Flor ? 3 : 1;
                 _matchState.PlayerScore += pts;
                 UpdateScoreboard();
-            UpdateModifiersBox();
+                UpdateModifiersBox();
                 ToastSystem.Instance?.Show($"Adversário recusou! +{pts} ponto(s)");
+                if (_matchState.PlayerScore >= _matchState.PointsToWin)
+                {
+                    StartCoroutine(ShowMatchEnd(true));
+                }
                 yield break;
             }
 
@@ -597,7 +606,7 @@ namespace Truco.Presentation
             {
                 string raiseName = response == EnvidoResponseType.Flor ? "¡CONTRAFLOR!" : "¡REAL ENVIDO!";
                 ShowSpeech(raiseName);
-                basePoints = response == EnvidoResponseType.Flor ? 6 : 3;
+                basePoints = response == EnvidoResponseType.Flor ? 6 : 5;
             }
             else
             {
@@ -623,12 +632,24 @@ namespace Truco.Presentation
             }
             UpdateScoreboard();
             UpdateModifiersBox();
+
+            if (_matchState.PlayerScore >= _matchState.PointsToWin)
+            {
+                StartCoroutine(ShowMatchEnd(true));
+                yield break;
+            }
+            if (_matchState.OpponentScore >= _matchState.PointsToWin)
+            {
+                StartCoroutine(ShowMatchEnd(false));
+            }
         }
 
         private void ShowEnvidoResponseModal(EnvidoCallType callType)
         {
             _waitingForEnvidoResponse = true;
+            _pendingEnvidoCallType = callType;
             SetPlayerCardsInteractable(false);
+            UpdateActionButtons();
 
             if (_envidoResponseTitle != null)
             {
@@ -638,6 +659,7 @@ namespace Truco.Presentation
             }
 
             var playerEnvido = EnvidoEngine.CalculateHandEnvido(_playerHand, _trucoEngine.Modifiers);
+            if (_btnRespondRealEnvido != null) _btnRespondRealEnvido.gameObject.SetActive(callType == EnvidoCallType.Envido);
             if (_btnRespondFlor != null) _btnRespondFlor.gameObject.SetActive(playerEnvido.IsFlor);
 
             if (_envidoResponseModal != null) _envidoResponseModal.SetActive(true);
@@ -651,19 +673,32 @@ namespace Truco.Presentation
 
             if (response == EnvidoResponseType.NoQuiero)
             {
-                _matchState.OpponentScore += 1;
+                int declinedPts = _pendingEnvidoCallType == EnvidoCallType.Flor ? 3 : 1;
+                _matchState.OpponentScore += declinedPts;
                 UpdateScoreboard();
-            UpdateModifiersBox();
-                ToastSystem.Instance?.Show("Recusou o envido. -1 ponto.");
-                _playerTurn = true;
+                UpdateModifiersBox();
+                string callLabel = _pendingEnvidoCallType == EnvidoCallType.Flor ? "a Flor" : "o Envido";
+                ToastSystem.Instance?.Show($"Recusou {callLabel}. -{declinedPts} ponto(s).");
+
+                if (_matchState.OpponentScore >= _matchState.PointsToWin)
+                {
+                    StartCoroutine(ShowMatchEnd(false));
+                    return;
+                }
+
                 UpdateTurnIndicator();
                 UpdateActionButtons();
+                if (!_playerTurn)
+                {
+                    _aiCoroutine = StartCoroutine(AITurnRoutine());
+                }
                 return;
             }
 
-            int basePoints = 2;
-            if (response == EnvidoResponseType.RealEnvido) { ShowSpeech("¡REAL ENVIDO!"); basePoints = 3; }
-            else if (response == EnvidoResponseType.Flor) { ShowSpeech("¡FLOR!"); basePoints = 4; }
+            int basePoints = _pendingEnvidoCallType == EnvidoCallType.Flor ? 3 :
+                             _pendingEnvidoCallType == EnvidoCallType.RealEnvido ? 3 : 2;
+            if (response == EnvidoResponseType.RealEnvido) { ShowSpeech("¡REAL ENVIDO!"); basePoints = 5; }
+            else if (response == EnvidoResponseType.Flor) { ShowSpeech("¡FLOR!"); basePoints = _pendingEnvidoCallType == EnvidoCallType.Flor ? 6 : 3; }
             else { ShowSpeech("¡Quiero!"); }
 
             var playerEnvido = EnvidoEngine.CalculateHandEnvido(_playerHand, _trucoEngine.Modifiers);
@@ -692,11 +727,26 @@ namespace Truco.Presentation
             UpdateScoreboard();
             UpdateModifiersBox();
 
-            _playerTurn = true;
+            if (_matchState.PlayerScore >= _matchState.PointsToWin)
+            {
+                StartCoroutine(ShowMatchEnd(true));
+                return;
+            }
+            if (_matchState.OpponentScore >= _matchState.PointsToWin)
+            {
+                StartCoroutine(ShowMatchEnd(false));
+                return;
+            }
+
             UpdateTurnIndicator();
             UpdateStakeIndicator();
             UpdateActiveVazaHighlight();
             UpdateActionButtons();
+
+            if (!_playerTurn)
+            {
+                _aiCoroutine = StartCoroutine(AITurnRoutine());
+            }
         }
 
         private void OnPlayerTruco()
@@ -1025,10 +1075,55 @@ namespace Truco.Presentation
                 StopCoroutine(nameof(HideSpeechAfterDelay));
                 StartCoroutine(HideSpeechAfterDelay());
             }
-            if (_opponentFrame != null && (text.Contains("TRUCO") || text.Contains("ENVIDO") || text.Contains("FLOR") || text.Contains("RETRUCO")))
+            if (text.Contains("TRUCO") || text.Contains("ENVIDO") || text.Contains("FLOR") || text.Contains("RETRUCO") || text.Contains("VALE"))
             {
-                StartCoroutine(ShakeRoutine(_opponentFrame.rectTransform));
+                if (_opponentFrame != null) StartCoroutine(ShakeRoutine(_opponentFrame.rectTransform));
+                if (_shakeRoot != null) StartCoroutine(ScreenShakeRoutine(_shakeRoot, 0.25f, 12f));
+                Color callColor = text.Contains("ENVIDO") ? new Color(0.30f, 0.78f, 1f)
+                                : text.Contains("FLOR") ? new Color(0.82f, 0.45f, 1f)
+                                : new Color(1.0f, 0.35f, 0.16f);
+                ShowBigCallout(text, callColor);
             }
+        }
+
+        private void ShowBigCallout(string text, Color color)
+        {
+            if (_bigCalloutPanel == null || _bigCalloutText == null) return;
+            _bigCalloutText.text = text;
+            _bigCalloutText.color = color;
+            _bigCalloutPanel.SetActive(true);
+            StopCoroutine(nameof(BigCalloutRoutine));
+            StartCoroutine(BigCalloutRoutine());
+        }
+
+        private IEnumerator BigCalloutRoutine()
+        {
+            var rt = _bigCalloutPanel.transform;
+            float t = 0f;
+            while (t < 0.22f)
+            {
+                t += Time.unscaledDeltaTime;
+                float s = Mathf.Lerp(0.4f, 1.15f, t / 0.22f);
+                rt.localScale = Vector3.one * s;
+                yield return null;
+            }
+            rt.localScale = Vector3.one;
+            yield return new WaitForSecondsRealtime(0.85f);
+            _bigCalloutPanel.SetActive(false);
+        }
+
+        private IEnumerator ScreenShakeRoutine(RectTransform target, float duration, float magnitude)
+        {
+            Vector2 origPos = target.anchoredPosition;
+            float t = 0f;
+            while (t < duration)
+            {
+                t += Time.unscaledDeltaTime;
+                float damper = 1f - (t / duration);
+                target.anchoredPosition = origPos + UnityEngine.Random.insideUnitCircle * (magnitude * damper);
+                yield return null;
+            }
+            target.anchoredPosition = origPos;
         }
 
         private IEnumerator PopScaleRoutine(Transform target)
@@ -1072,15 +1167,16 @@ namespace Truco.Presentation
         {
             if (_manoIndicatorText == null || _matchState == null) return;
             _manoIndicatorText.text = _matchState.IsPlayerMano ? "MANO: VOCÊ" : "MANO: OSVALDO";
+            // Dark ink colors for high contrast on yellow notepad paper
             _manoIndicatorText.color = _matchState.IsPlayerMano
-                ? new Color(0.35f, 0.96f, 0.75f)
-                : new Color(1.0f, 0.62f, 0.30f);
+                ? new Color(0.11f, 0.15f, 0.23f)  // #1B263B navy ink
+                : new Color(0.55f, 0.00f, 0.00f); // #8B0000 dark red ink
         }
 
         private void UpdateTurnIndicator()
         {
             if (_turnIndicator != null)
-                _turnIndicator.text = _playerTurn ? ">>  SUA VEZ - jogue uma carta  <<" : "VEZ DO ADVERSÁRIO...";
+                _turnIndicator.text = _playerTurn ? "SUA VEZ" : "VEZ DO RIVAL";
         }
 
         private void UpdateStakeIndicator()
@@ -1101,8 +1197,9 @@ namespace Truco.Presentation
 
         private void UpdateActionButtons()
         {
-            bool canEnvido = _trucoEngine.CurrentTrick == 0 && !_envidoCalled && _playerTurn;
-            bool canTruco = BetLevelInfo.GetNextBet(_trucoEngine.CurrentBet).HasValue && _trucoEngine.LastBettor != Side.Player && _playerTurn;
+            bool canAct = _playerTurn && !_waitingForBetResponse && !_waitingForEnvidoResponse;
+            bool canEnvido = _trucoEngine.CurrentTrick == 0 && !_envidoCalled && canAct;
+            bool canTruco = BetLevelInfo.GetNextBet(_trucoEngine.CurrentBet).HasValue && _trucoEngine.LastBettor != Side.Player && canAct;
 
             var playerEnvido = _playerHand.Count > 0 ? EnvidoEngine.CalculateHandEnvido(_playerHand, _trucoEngine.Modifiers) : new EnvidoResult(0, null, false, "");
 
@@ -1114,7 +1211,7 @@ namespace Truco.Presentation
             }
             if (_btnTruco != null)
             {
-                _btnTruco.interactable = canTruco && _playerTurn;
+                _btnTruco.interactable = canTruco;
                 var trucoTxt = _btnTruco.GetComponentInChildren<TMP_Text>();
                 if (trucoTxt != null)
                 {
@@ -1122,7 +1219,7 @@ namespace Truco.Presentation
                     trucoTxt.text = nextBet.HasValue ? BetLevelInfo.GetDisplayName(nextBet.Value) : "¡VALE 4!";
                 }
             }
-            if (_btnFold != null) _btnFold.interactable = _playerTurn;
+            if (_btnFold != null) _btnFold.interactable = canAct;
         }
 
         private void SetPlayerCardsInteractable(bool interactable)

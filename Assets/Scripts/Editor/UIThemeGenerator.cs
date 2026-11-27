@@ -82,6 +82,13 @@ namespace Truco.Editor
             GenerateMatchstick(Path.Combine(OutputDir, "Chalk_Match.png"));
             GenerateHeartIcon(Path.Combine(OutputDir, "Icon_Heart.png"));
 
+            // Checkpoint 24: Rustic Boteco Props & Notepad
+            GenerateWornFelt(Path.Combine(OutputDir, "Panel_Felt.png"), 128, 18f);
+            GenerateNotepadPanel(Path.Combine(OutputDir, "Panel_Notepad.png"), 96, 10f);
+            GenerateDrinkStain(Path.Combine(OutputDir, "Boteco_Stain.png"));
+            GenerateChipStack(Path.Combine(OutputDir, "Boteco_Chips.png"));
+            GenerateChalkMatchHand(Path.Combine(OutputDir, "Chalk_Match.png"));
+
             AssetDatabase.Refresh();
             ConfigureMoodSprite(Path.Combine(OutputDir, "Mood_Calmo.png"));
             ConfigureMoodSprite(Path.Combine(OutputDir, "Mood_Desconfiado.png"));
@@ -96,6 +103,9 @@ namespace Truco.Editor
             ConfigureSmoothSprite(Path.Combine(OutputDir, "Lamp_Cone.png"));
             ConfigureMoodSprite(Path.Combine(OutputDir, "Chalk_Match.png"));
             ConfigureMoodSprite(Path.Combine(OutputDir, "Icon_Heart.png"));
+            Configure9Slice(Path.Combine(OutputDir, "Panel_Notepad.png"), new Vector4(16, 16, 16, 22));
+            ConfigureSmoothSprite(Path.Combine(OutputDir, "Boteco_Stain.png"));
+            ConfigureMoodSprite(Path.Combine(OutputDir, "Boteco_Chips.png"));
 
             AssetDatabase.SaveAssets();
             Debug.Log("✅ UI Theme Sprites arredondados gerados!");
@@ -222,22 +232,20 @@ namespace Truco.Editor
 
         private static void GenerateCardSlot(string path, int size, float radius)
         {
+            // Very subtle worn chalk mark on felt (no harsh wireframe)
             var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            var fill = new Color(0f, 0f, 0f, 0.25f);
-            var border = new Color(0.88f, 0.74f, 0.30f, 0.65f);
+            var fill = new Color(0f, 0f, 0f, 0.14f);
+            var border = new Color(0.85f, 0.88f, 0.78f, 0.24f);
 
             for (int y = 0; y < size; y++)
             {
                 for (int x = 0; x < size; x++)
                 {
                     float sdf = RoundedRectSDF(x + 0.5f, y + 0.5f, size, size, radius);
-                    if (sdf > 0.5f)
-                    {
-                        tex.SetPixel(x, y, Color.clear);
-                        continue;
-                    }
+                    if (sdf > 0.5f) { tex.SetPixel(x, y, Color.clear); continue; }
                     float alpha = Mathf.Clamp01(0.5f - sdf);
-                    Color c = (sdf > -2.2f) ? border : fill;
+                    bool chalkGap = ((x * 7 + y * 13) % 11) < 3;
+                    Color c = (sdf > -1.8f && !chalkGap) ? border : fill;
                     c.a *= alpha;
                     tex.SetPixel(x, y, c);
                 }
@@ -309,30 +317,160 @@ namespace Truco.Editor
             }
             SavePng(ltex, lampPath);
 
-            // Soft moody amber light cone 256x256 (guaranteed zero alpha at all 4 edges)
+            // Pure radial warm light glow 256x256 (zero straight edges anywhere)
             int cw = 256, ch = 256;
             var ctex = new Texture2D(cw, ch, TextureFormat.RGBA32, false);
             for (int y = 0; y < ch; y++)
             {
-                float tY = (float)y / (ch - 1); // 0 = bottom (table), 1 = top (bulb)
-                float halfWidth = Mathf.Lerp(0.44f, 0.045f, tY);
-
-                // Smooth fade out at bottom (tY -> 0) and top (tY -> 1)
-                float bottomFade = Mathf.InverseLerp(0.02f, 0.45f, tY);
-                bottomFade = bottomFade * bottomFade * (3f - 2f * bottomFade);
-                float topFade = Mathf.InverseLerp(1.0f, 0.86f, tY);
-                topFade = topFade * topFade * (3f - 2f * topFade);
-                float vertAlpha = bottomFade * topFade * 0.16f; // subtle moody amber
-
+                float ny = ((y + 0.5f) / ch - 0.5f) * 2f;
                 for (int x = 0; x < cw; x++)
                 {
-                    float dx = Mathf.Abs((x + 0.5f) / cw - 0.5f);
-                    float edge = Mathf.InverseLerp(halfWidth, halfWidth * 0.08f, dx);
-                    edge = edge * edge * (3f - 2f * edge);
-                    ctex.SetPixel(x, y, new Color(1.0f, 0.72f, 0.28f, edge * vertAlpha));
+                    float nx = ((x + 0.5f) / cw - 0.5f) * 2f;
+                    float dist = Mathf.Sqrt(nx * nx + ny * ny);
+                    float falloff = Mathf.InverseLerp(0.95f, 0.0f, dist);
+                    falloff = falloff * falloff * (3f - 2f * falloff);
+                    ctex.SetPixel(x, y, new Color(1.0f, 0.72f, 0.28f, falloff * 0.20f));
                 }
             }
             SavePng(ctex, conePath);
+        }
+
+        private static void GenerateWornFelt(string path, int size, float radius)
+        {
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            for (int y = 0; y < size; y++)
+            {
+                float tY = (float)y / (size - 1);
+                for (int x = 0; x < size; x++)
+                {
+                    float sdf = RoundedRectSDF(x + 0.5f, y + 0.5f, size, size, radius);
+                    if (sdf > 0.5f) { tex.SetPixel(x, y, Color.clear); continue; }
+                    float alpha = Mathf.Clamp01(0.5f - sdf);
+
+                    // Subtle woven fabric noise + worn darkening near rim
+                    float weave = (((x + y) % 2 == 0) ? 0.015f : -0.015f) + Mathf.Sin(x * 0.7f) * Mathf.Cos(y * 0.7f) * 0.012f;
+                    float edgeWear = Mathf.Clamp01(-sdf / 18f);
+                    Color baseCol = Color.Lerp(new Color(0.05f, 0.17f, 0.09f, 0.98f), new Color(0.09f, 0.28f, 0.14f, 0.98f), edgeWear * 0.7f + tY * 0.3f);
+                    baseCol.r += weave; baseCol.g += weave; baseCol.b += weave;
+
+                    Color c;
+                    if (sdf > -2.5f) c = new Color(0.14f, 0.08f, 0.04f, 1f);
+                    else if (sdf > -5.0f) c = new Color(0.68f, 0.52f, 0.18f, 1f);
+                    else c = baseCol;
+
+                    c.a *= alpha;
+                    tex.SetPixel(x, y, c);
+                }
+            }
+            SavePng(tex, path);
+        }
+
+        private static void GenerateNotepadPanel(string path, int size, float radius)
+        {
+            // Crumpled ruled paper notepad with dark wood clip at top
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float sdf = RoundedRectSDF(x + 0.5f, y + 0.5f, size, size, radius);
+                    if (sdf > 0.5f) { tex.SetPixel(x, y, Color.clear); continue; }
+                    float alpha = Mathf.Clamp01(0.5f - sdf);
+
+                    float paperNoise = Mathf.Sin(x * 0.35f + y * 0.22f) * 0.025f;
+                    Color paper = new Color(0.93f + paperNoise, 0.88f + paperNoise, 0.74f + paperNoise, 0.98f);
+                    if (y % 12 == 0 && y > 10 && y < size - 14)
+                        paper = Color.Lerp(paper, new Color(0.45f, 0.60f, 0.78f, 1f), 0.32f); // ruled blue line
+
+                    Color c;
+                    if (sdf > -1.8f) c = new Color(0.22f, 0.15f, 0.09f, 1f);
+                    else if (y > size - 10) c = new Color(0.28f, 0.18f, 0.10f, 1f); // top notepad binding
+                    else c = paper;
+
+                    c.a *= alpha;
+                    tex.SetPixel(x, y, c);
+                }
+            }
+            SavePng(tex, path);
+        }
+
+        private static void GenerateDrinkStain(string path)
+        {
+            int s = 96;
+            var tex = new Texture2D(s, s, TextureFormat.RGBA32, false);
+            for (int y = 0; y < s; y++)
+            {
+                for (int x = 0; x < s; x++)
+                {
+                    float dx = (x - s * 0.5f);
+                    float dy = (y - s * 0.5f);
+                    float r = Mathf.Sqrt(dx * dx + dy * dy);
+                    float wobble = Mathf.Sin(Mathf.Atan2(dy, dx) * 5f) * 1.8f;
+                    float ring = Mathf.Exp(-Mathf.Pow((r - (36f + wobble)) / 3.2f, 2f));
+                    float puddle = (r < 34f) ? 0.06f : 0f;
+                    float a = Mathf.Clamp01(ring * 0.28f + puddle);
+                    tex.SetPixel(x, y, new Color(0.18f, 0.06f, 0.03f, a));
+                }
+            }
+            SavePng(tex, path);
+        }
+
+        private static void GenerateChipStack(string path)
+        {
+            int w = 48, h = 64;
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                    tex.SetPixel(x, y, Color.clear);
+
+            // Draw 5 stacked casino/boteco chips
+            Color[] chipCols = {
+                new Color(0.75f, 0.16f, 0.16f, 1f),
+                new Color(0.16f, 0.45f, 0.78f, 1f),
+                new Color(0.88f, 0.68f, 0.18f, 1f),
+                new Color(0.75f, 0.16f, 0.16f, 1f),
+                new Color(0.88f, 0.68f, 0.18f, 1f)
+            };
+            for (int i = 0; i < 5; i++)
+            {
+                int cy = 12 + i * 8;
+                int cx = 24 + (i % 2 == 0 ? -1 : 1);
+                for (int y = cy - 8; y <= cy + 8; y++)
+                {
+                    for (int x = cx - 18; x <= cx + 18; x++)
+                    {
+                        if (x < 0 || x >= w || y < 0 || y >= h) continue;
+                        float nx = (x - cx) / 17f;
+                        float ny = (y - cy) / 7f;
+                        float d = nx * nx + ny * ny;
+                        if (d <= 1f)
+                        {
+                            Color c = d > 0.72f ? new Color(0.12f, 0.08f, 0.06f, 1f)
+                                    : (Mathf.Abs(nx) > 0.55f && ((x + y) % 4 < 2)) ? Color.white
+                                    : chipCols[i];
+                            tex.SetPixel(x, y, c);
+                        }
+                    }
+                }
+            }
+            SavePng(tex, path);
+        }
+
+        private static void GenerateChalkMatchHand(string path)
+        {
+            // Hand-drawn pen/pencil tally mark for the paper notepad
+            int w = 8, h = 28;
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            for (int y = 0; y < h; y++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    int jitter = (y / 7) % 2;
+                    bool stroke = (x >= 3 + jitter && x <= 4 + jitter && y >= 3 && y <= 24);
+                    tex.SetPixel(x, y, stroke ? new Color(0.14f, 0.16f, 0.35f, 0.95f) : Color.clear);
+                }
+            }
+            SavePng(tex, path);
         }
 
         private static void GenerateHeartIcon(string path)

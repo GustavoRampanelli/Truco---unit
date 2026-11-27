@@ -23,10 +23,14 @@ namespace Truco.Editor
         private static Sprite _lampCone;
         private static Sprite _chalkMatch;
         private static Sprite _heartIcon;
+        private static Sprite _notepadPanel;
+        private static Sprite _stainSprite;
+        private static Sprite _chipsSprite;
         private static Material _swirlMat;
         private static Material _crtMat;
         private static Material _holoMat;
         private static Material _fireBorderMat;
+        private static Material _additiveMat;
         private static TMP_FontAsset _titleFont;
 
         [MenuItem("Truco/Build Boteco Scene")]
@@ -92,6 +96,10 @@ namespace Truco.Editor
             _lampCone = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/Lamp_Cone.png");
             _chalkMatch = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/Chalk_Match.png");
             _heartIcon = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/Icon_Heart.png");
+            _notepadPanel = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/Panel_Notepad.png");
+            _stainSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/Boteco_Stain.png");
+            _chipsSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/Boteco_Chips.png");
+            _additiveMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/UI/BalatroAdditiveMat.mat");
             _titleFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Fonts/TitleImpact_SDF.asset");
 
             // ========= Canvas =========
@@ -226,12 +234,12 @@ namespace Truco.Editor
             tgRT.offsetMax = Vector2.zero;
             tgRT.localEulerAngles = new Vector3(32f, 0f, 0f);
 
-            // Wooden Table Surface (wider to avoid edge gaps under 32deg perspective)
+            // Wooden Table Surface (raised higher to reduce empty background gap)
             var tableSurface = new GameObject("TableSurface");
             tableSurface.transform.SetParent(tableGroup.transform, false);
             var tsRT = tableSurface.AddComponent<RectTransform>();
             tsRT.anchorMin = new Vector2(-0.25f, -0.05f);
-            tsRT.anchorMax = new Vector2(1.25f, 0.72f);
+            tsRT.anchorMax = new Vector2(1.25f, 0.78f);
             tsRT.offsetMin = Vector2.zero;
             tsRT.offsetMax = Vector2.zero;
             var tsImg = tableSurface.AddComponent<Image>();
@@ -239,7 +247,7 @@ namespace Truco.Editor
             tsImg.raycastTarget = false;
             AddOutline(tableSurface, new Color(0.35f, 0.20f, 0.10f, 1f), new Vector2(0, 4));
 
-            // Green Felt Mat in center for tricks
+            // Green Felt Mat in center for tricks (raised slightly)
             var feltMat = CreateStyledBox(tableGroup.transform, "FeltMat", Vector2.zero, Vector2.zero,
                 Color.white, new Color(0.78f, 0.62f, 0.22f, 0.70f));
             if (_panelFelt != null)
@@ -249,10 +257,41 @@ namespace Truco.Editor
                 fmImg.type = Image.Type.Sliced;
             }
             var fmRT = feltMat.GetComponent<RectTransform>();
-            fmRT.anchorMin = new Vector2(0.18f, 0.29f);
-            fmRT.anchorMax = new Vector2(0.84f, 0.70f);
+            fmRT.anchorMin = new Vector2(0.18f, 0.34f);
+            fmRT.anchorMax = new Vector2(0.84f, 0.75f);
             fmRT.offsetMin = Vector2.zero;
             fmRT.offsetMax = Vector2.zero;
+
+            // Rustic Boteco Props on Table (Drink Stains + Physical Chip Stack)
+            if (_stainSprite != null)
+            {
+                var stain1 = new GameObject("DrinkStain1");
+                stain1.transform.SetParent(tableGroup.transform, false);
+                var s1RT = stain1.AddComponent<RectTransform>();
+                s1RT.anchorMin = new Vector2(0.85f, 0.52f); s1RT.anchorMax = new Vector2(0.93f, 0.65f);
+                s1RT.offsetMin = Vector2.zero; s1RT.offsetMax = Vector2.zero;
+                var s1Img = stain1.AddComponent<Image>();
+                s1Img.sprite = _stainSprite; s1Img.preserveAspect = true; s1Img.raycastTarget = false;
+
+                var stain2 = new GameObject("DrinkStain2");
+                stain2.transform.SetParent(tableGroup.transform, false);
+                var s2RT = stain2.AddComponent<RectTransform>();
+                s2RT.anchorMin = new Vector2(0.08f, 0.45f); s2RT.anchorMax = new Vector2(0.15f, 0.56f);
+                s2RT.offsetMin = Vector2.zero; s2RT.offsetMax = Vector2.zero;
+                var s2Img = stain2.AddComponent<Image>();
+                s2Img.sprite = _stainSprite; s2Img.preserveAspect = true; s2Img.raycastTarget = false;
+            }
+            if (_chipsSprite != null)
+            {
+                var chipsGo = new GameObject("TableChips");
+                chipsGo.transform.SetParent(tableGroup.transform, false);
+                var chRT = chipsGo.AddComponent<RectTransform>();
+                chRT.anchorMin = new Vector2(0.86f, 0.60f); chRT.anchorMax = new Vector2(0.92f, 0.72f);
+                chRT.offsetMin = Vector2.zero; chRT.offsetMax = Vector2.zero;
+                var chImg = chipsGo.AddComponent<Image>();
+                chImg.sprite = _chipsSprite; chImg.preserveAspect = true; chImg.raycastTarget = false;
+                AddShadow(chipsGo, new Color(0, 0, 0, 0.6f), new Vector2(4, -4));
+            }
 
             // Round label at top (compact tag)
             var roundBanner = CreateStyledBox(gamePanel.transform, "RoundBanner", Vector2.zero, Vector2.zero,
@@ -267,24 +306,26 @@ namespace Truco.Editor
             rlRT.anchorMin = Vector2.zero; rlRT.anchorMax = Vector2.one;
             rlRT.offsetMin = Vector2.zero; rlRT.offsetMax = Vector2.zero;
 
-            // Lousa Neon Scoreboard (Top Left)
+            // Crumpled Paper Notepad Scoreboard (Top Left)
             var scorePanel = CreateStyledBox(gamePanel.transform, "Scoreboard", Vector2.zero, Vector2.zero,
-                Color.white, Color.cyan);
-            if (_lousaNeon != null) { var spImg = scorePanel.GetComponent<Image>(); spImg.sprite = _lousaNeon; spImg.type = Image.Type.Sliced; }
+                Color.white, Color.gray);
+            if (_notepadPanel != null) { var spImg = scorePanel.GetComponent<Image>(); spImg.sprite = _notepadPanel; spImg.type = Image.Type.Sliced; }
             var spRT = scorePanel.GetComponent<RectTransform>();
-            spRT.anchorMin = new Vector2(0.015f, 0.77f); spRT.anchorMax = new Vector2(0.27f, 0.985f);
+            spRT.anchorMin = new Vector2(0.015f, 0.76f); spRT.anchorMax = new Vector2(0.26f, 0.985f);
             spRT.offsetMin = Vector2.zero; spRT.offsetMax = Vector2.zero;
+            spRT.localEulerAngles = new Vector3(0, 0, 1.8f); // slight organic desk angle
             var spVL = scorePanel.AddComponent<VerticalLayoutGroup>();
-            spVL.padding = new RectOffset(16, 16, 10, 10);
-            spVL.spacing = 5;
+            spVL.padding = new RectOffset(18, 18, 16, 12);
+            spVL.spacing = 4;
             spVL.childAlignment = TextAnchor.MiddleCenter;
             spVL.childControlWidth = true; spVL.childControlHeight = true;
             spVL.childForceExpandWidth = true; spVL.childForceExpandHeight = false;
 
-            var lousaTitle = CreateTMPText(scorePanel.transform, "LousaTitle", "TRUCO DA 8 BOTECO", 18, TextAlignmentOptions.Center, FontStyles.Bold);
-            lousaTitle.color = new Color(0.95f, 0.98f, 1f);
+            var lousaTitle = CreateTMPText(scorePanel.transform, "LousaTitle", "TRUCO DE BOTECO", 20, TextAlignmentOptions.Center, FontStyles.Bold);
+            if (_titleFont != null) lousaTitle.font = _titleFont;
+            lousaTitle.color = new Color(0.12f, 0.14f, 0.28f);
             var ptsWinText = CreateTMPText(scorePanel.transform, "PtsToWin", "DISPUTA A 8 TENTOS", 13, TextAlignmentOptions.Center, FontStyles.Bold);
-            ptsWinText.color = new Color(0.96f, 0.82f, 0.35f);
+            ptsWinText.color = new Color(0.55f, 0.16f, 0.14f);
 
             // Player Score Row + Matches
             var pScoreRow = new GameObject("PlayerScoreRow");
@@ -297,12 +338,14 @@ namespace Truco.Editor
             pScoreRow.AddComponent<LayoutElement>().preferredHeight = 32;
 
             var pLbl = CreateTMPText(pScoreRow.transform, "PLbl", "Você:", 15, TextAlignmentOptions.Left, FontStyles.Bold);
+            pLbl.color = new Color(0.14f, 0.16f, 0.30f);
             pLbl.gameObject.AddComponent<LayoutElement>().preferredWidth = 82;
-            var pChip = CreateButtonInLayout(pScoreRow.transform, "PlayerChip", "0", new Color(0.84f, 0.16f, 0.18f), 30);
+            var pChip = CreateButtonInLayout(pScoreRow.transform, "PlayerChip", "0", new Color(0.72f, 0.10f, 0.12f), 30);
             pChip.GetComponent<LayoutElement>().preferredWidth = 44;
-            pChip.GetComponent<Button>().interactable = false;
+            Object.DestroyImmediate(pChip.GetComponent<Button>());
             var pScoreText = pChip.GetComponentInChildren<TMP_Text>();
-            pScoreText.fontSize = 18;
+            pScoreText.fontSize = 19;
+            pScoreText.color = Color.white;
 
             var playerMatches = new GameObject[8];
             var pMatchRow = new GameObject("PlayerMatches");
@@ -335,12 +378,14 @@ namespace Truco.Editor
             oScoreRow.AddComponent<LayoutElement>().preferredHeight = 32;
 
             var oLbl = CreateTMPText(oScoreRow.transform, "OLbl", "Oponente:", 15, TextAlignmentOptions.Left, FontStyles.Bold);
+            oLbl.color = new Color(0.14f, 0.16f, 0.30f);
             oLbl.gameObject.AddComponent<LayoutElement>().preferredWidth = 82;
-            var oChip = CreateButtonInLayout(oScoreRow.transform, "OppChip", "0", new Color(0.14f, 0.45f, 0.90f), 30);
+            var oChip = CreateButtonInLayout(oScoreRow.transform, "OppChip", "0", new Color(0.10f, 0.24f, 0.56f), 30);
             oChip.GetComponent<LayoutElement>().preferredWidth = 44;
-            oChip.GetComponent<Button>().interactable = false;
+            Object.DestroyImmediate(oChip.GetComponent<Button>());
             var oScoreText = oChip.GetComponentInChildren<TMP_Text>();
-            oScoreText.fontSize = 18;
+            oScoreText.fontSize = 19;
+            oScoreText.color = Color.white;
 
             var oppMatches = new GameObject[8];
             var oMatchRow = new GameObject("OppMatches");
@@ -362,17 +407,18 @@ namespace Truco.Editor
                 oppMatches[m] = mGo;
             }
 
-            var manoIndicatorText = CreateTMPText(scorePanel.transform, "ManoIndicator", "MANO: VOCÊ", 13, TextAlignmentOptions.Center, FontStyles.Bold);
-            manoIndicatorText.color = new Color(0.35f, 0.96f, 0.75f);
+            var manoIndicatorText = CreateTMPText(scorePanel.transform, "ManoIndicator", "MANO: VOCÊ", 15, TextAlignmentOptions.Center, FontStyles.Bold);
+            manoIndicatorText.color = new Color(0.11f, 0.15f, 0.23f);
 
-            // Pendant Lamp + Warm Amber Light Cone (Top Right)
+            // Radial warm spotlight centered on table (zero straight edges)
             var lampConeGo = new GameObject("LampLightCone");
             lampConeGo.transform.SetParent(gamePanel.transform, false);
             var lcConeRT = lampConeGo.AddComponent<RectTransform>();
-            lcConeRT.anchorMin = new Vector2(0.56f, 0.34f); lcConeRT.anchorMax = new Vector2(0.94f, 0.88f);
+            lcConeRT.anchorMin = new Vector2(0.24f, 0.22f); lcConeRT.anchorMax = new Vector2(0.84f, 0.84f);
             lcConeRT.offsetMin = Vector2.zero; lcConeRT.offsetMax = Vector2.zero;
             var lcConeImg = lampConeGo.AddComponent<Image>();
             if (_lampCone != null) lcConeImg.sprite = _lampCone;
+            if (_additiveMat != null) lcConeImg.material = _additiveMat;
             lcConeImg.raycastTarget = false;
 
             var lampGo = new GameObject("LampPendant");
@@ -391,23 +437,23 @@ namespace Truco.Editor
             btpRT.anchorMin = new Vector2(0.89f, 0.925f); btpRT.anchorMax = new Vector2(0.985f, 0.985f);
             btpRT.offsetMin = Vector2.zero; btpRT.offsetMax = Vector2.zero;
 
-            // Modifiers / Jokers Box (Bottom Left - Metal Neon)
+            // Modifiers / Jokers Wooden Board (Bottom Left - Rustic Wood Coaster Board, larger fonts)
             var modBox = CreateStyledBox(gamePanel.transform, "ModifiersBox", Vector2.zero, Vector2.zero,
-                Color.white, Color.cyan);
-            if (_metalBox != null) { var mbImg = modBox.GetComponent<Image>(); mbImg.sprite = _metalBox; mbImg.type = Image.Type.Sliced; }
+                Color.white, Color.yellow);
             var mbRT = modBox.GetComponent<RectTransform>();
-            mbRT.anchorMin = new Vector2(0.015f, 0.02f); mbRT.anchorMax = new Vector2(0.22f, 0.31f);
+            mbRT.anchorMin = new Vector2(0.015f, 0.02f); mbRT.anchorMax = new Vector2(0.235f, 0.31f);
             mbRT.offsetMin = Vector2.zero; mbRT.offsetMax = Vector2.zero;
+            mbRT.localEulerAngles = new Vector3(0, 0, -1.2f);
             var mbVL = modBox.AddComponent<VerticalLayoutGroup>();
-            mbVL.padding = new RectOffset(14, 14, 10, 10);
+            mbVL.padding = new RectOffset(16, 16, 12, 12);
             mbVL.spacing = 6;
             mbVL.childControlWidth = true; mbVL.childControlHeight = true;
             mbVL.childForceExpandWidth = true; mbVL.childForceExpandHeight = false;
 
-            var modTitle = CreateTMPText(modBox.transform, "ModTitle", "MODIFICADORES / CURINGAS", 13, TextAlignmentOptions.Left, FontStyles.Bold);
-            modTitle.color = new Color(0.75f, 0.85f, 0.95f);
-            var modBarNameText = CreateTMPText(modBox.transform, "BarName", "La Esquina de San Telmo", 14, TextAlignmentOptions.Left, FontStyles.Bold);
-            modBarNameText.color = new Color(0.96f, 0.82f, 0.35f);
+            var modTitle = CreateTMPText(modBox.transform, "ModTitle", "MESA & CURINGAS", 15, TextAlignmentOptions.Left, FontStyles.Bold);
+            modTitle.color = new Color(0.95f, 0.88f, 0.72f);
+            var modBarNameText = CreateTMPText(modBox.transform, "BarName", "La Esquina de San Telmo", 17, TextAlignmentOptions.Left, FontStyles.Bold);
+            modBarNameText.color = new Color(1.00f, 0.82f, 0.28f);
 
             var statsRow = new GameObject("StatsRow");
             statsRow.transform.SetParent(modBox.transform, false);
@@ -416,10 +462,10 @@ namespace Truco.Editor
             stHL.spacing = 8; stHL.childAlignment = TextAnchor.MiddleLeft;
             stHL.childControlWidth = true; stHL.childControlHeight = true;
             stHL.childForceExpandWidth = false; stHL.childForceExpandHeight = false;
-            statsRow.AddComponent<LayoutElement>().preferredHeight = 24;
+            statsRow.AddComponent<LayoutElement>().preferredHeight = 28;
 
-            var modCoinsText = CreateTMPText(statsRow.transform, "Coins", "$15", 15, TextAlignmentOptions.Left, FontStyles.Bold);
-            modCoinsText.color = new Color(1.0f, 0.84f, 0.22f);
+            var modCoinsText = CreateTMPText(statsRow.transform, "Coins", "$15", 18, TextAlignmentOptions.Left, FontStyles.Bold);
+            modCoinsText.color = new Color(0.45f, 0.98f, 0.48f);
             modCoinsText.gameObject.AddComponent<LayoutElement>().preferredWidth = 65;
 
             var modLivesIcons = new Image[3];
@@ -436,8 +482,8 @@ namespace Truco.Editor
                 modLivesIcons[l] = hImg;
             }
 
-            var deckCountText = CreateTMPText(statsRow.transform, "DeckCount", "Cards: 40/40", 13, TextAlignmentOptions.Right, FontStyles.Bold);
-            deckCountText.color = new Color(0.75f, 0.88f, 1f);
+            var deckCountText = CreateTMPText(statsRow.transform, "DeckCount", "Cards: 40/40", 16, TextAlignmentOptions.Right, FontStyles.Bold);
+            deckCountText.color = new Color(0.88f, 0.94f, 1f);
             deckCountText.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
 
             var activeJokersContainer = new GameObject("ActiveJokersContainer");
@@ -448,10 +494,10 @@ namespace Truco.Editor
             ajHL.childControlWidth = false; ajHL.childControlHeight = false;
             activeJokersContainer.AddComponent<LayoutElement>().flexibleHeight = 1;
 
-            // Opponent area (top center: Name + Emoji on top, Portrait in middle, 3 Cards below)
+            // Opponent area (brought down right to the top edge of the raised table)
             var oppArea = CreatePanel(gamePanel.transform, "OpponentArea", AnchorPreset.TopRight, Vector2.zero);
             var oaRT = oppArea.GetComponent<RectTransform>();
-            oaRT.anchorMin = new Vector2(0.35f, 0.70f); oaRT.anchorMax = new Vector2(0.67f, 0.942f);
+            oaRT.anchorMin = new Vector2(0.35f, 0.675f); oaRT.anchorMax = new Vector2(0.67f, 0.935f);
             oaRT.offsetMin = Vector2.zero; oaRT.offsetMax = Vector2.zero;
             var oaVL = oppArea.AddComponent<VerticalLayoutGroup>();
             oaVL.spacing = 3;
@@ -594,16 +640,18 @@ namespace Truco.Editor
                 var activeLabelsGo = new GameObject($"ActiveLabels{i}");
                 activeLabelsGo.transform.SetParent(vazaBox.transform, false);
                 activeLabelsGo.AddComponent<RectTransform>();
-                var advTop = CreateTMPText(activeLabelsGo.transform, "AdvTop", "ADVERSÁRIO", 16, TextAlignmentOptions.Center, FontStyles.Bold);
+                var advTop = CreateTMPText(activeLabelsGo.transform, "AdvTop", "ADVERSÁRIO", 19, TextAlignmentOptions.Center, FontStyles.Bold);
                 advTop.color = new Color(1f, 0.35f, 0.35f);
+                AddOutline(advTop.gameObject, Color.black, new Vector2(1.5f, -1.5f));
                 AddShadow(advTop.gameObject, Color.black, new Vector2(2, -2));
-                activeLabelsGo.AddComponent<LayoutElement>().preferredHeight = 22;
+                activeLabelsGo.AddComponent<LayoutElement>().preferredHeight = 24;
                 vazaActiveLabels[i] = activeLabelsGo;
                 activeLabelsGo.SetActive(i == 0);
 
-                var lbl = CreateTMPText(vazaBox.transform, $"TrickLabel{i}", $"Vaza {i + 1}", 18, TextAlignmentOptions.Center, FontStyles.Bold);
+                var lbl = CreateTMPText(vazaBox.transform, $"TrickLabel{i}", $"Vaza {i + 1}", 22, TextAlignmentOptions.Center, FontStyles.Bold);
                 lbl.color = new Color(0.98f, 0.92f, 0.70f);
-                AddShadow(lbl.gameObject, Color.black, new Vector2(1.5f, -1.5f));
+                AddOutline(lbl.gameObject, Color.black, new Vector2(1.5f, -1.5f));
+                AddShadow(lbl.gameObject, Color.black, new Vector2(2, -2));
 
                 // Side-by-side cards inside Vaza box (Adversário left, Você right)
                 var slotsRow = new GameObject($"SlotsRow{i}");
@@ -672,27 +720,27 @@ namespace Truco.Editor
                 vazaResultTexts[i] = vazaRes;
             }
 
-            // Green Neon Turn Banner at bottom center (below player hand)
+            // Compact Turn Tag right above player hand (subtle, doesn't compete with cards)
             var turnBanner = new GameObject("TurnBanner");
             turnBanner.transform.SetParent(gamePanel.transform, false);
             var tbRT = turnBanner.AddComponent<RectTransform>();
-            tbRT.anchorMin = new Vector2(0.31f, 0.012f); tbRT.anchorMax = new Vector2(0.69f, 0.058f);
+            tbRT.anchorMin = new Vector2(0.42f, 0.315f); tbRT.anchorMax = new Vector2(0.58f, 0.348f);
             tbRT.offsetMin = Vector2.zero; tbRT.offsetMax = Vector2.zero;
             var tbImg = turnBanner.AddComponent<Image>();
             if (_bannerTurnGreen != null) { tbImg.sprite = _bannerTurnGreen; tbImg.type = Image.Type.Sliced; }
             else tbImg.color = new Color(0.12f, 0.72f, 0.28f);
 
-            var turnInd = CreateTMPText(turnBanner.transform, "TurnIndicator", ">>  SUA VEZ - jogue uma carta  <<", 16, TextAlignmentOptions.Center, FontStyles.Bold);
+            var turnInd = CreateTMPText(turnBanner.transform, "TurnIndicator", "SUA VEZ", 15, TextAlignmentOptions.Center, FontStyles.Bold);
             turnInd.color = Color.white;
             AddShadow(turnInd.gameObject, Color.black, new Vector2(1.5f, -1.5f));
             var tiRT = turnInd.GetComponent<RectTransform>();
             tiRT.anchorMin = Vector2.zero; tiRT.anchorMax = Vector2.one;
             tiRT.offsetMin = Vector2.zero; tiRT.offsetMax = Vector2.zero;
 
-            // Player hand (bottom center, above TurnBanner, -6deg tilt)
+            // Player hand (bottom center, -6deg tilt)
             var playerHandGo = CreatePanel(gamePanel.transform, "PlayerHand", AnchorPreset.BottomStretch, Vector2.zero);
             var phRT = playerHandGo.GetComponent<RectTransform>();
-            phRT.anchorMin = new Vector2(0.23f, 0.065f); phRT.anchorMax = new Vector2(0.76f, 0.31f);
+            phRT.anchorMin = new Vector2(0.24f, 0.02f); phRT.anchorMax = new Vector2(0.75f, 0.30f);
             phRT.offsetMin = Vector2.zero; phRT.offsetMax = Vector2.zero;
             phRT.localEulerAngles = new Vector3(-6f, 0f, 0f);
             var phLayout = playerHandGo.AddComponent<HorizontalLayoutGroup>();
@@ -703,27 +751,28 @@ namespace Truco.Editor
             phLayout.childForceExpandWidth = false;
             phLayout.childForceExpandHeight = false;
 
-            // Action buttons (Bottom Right - Arcade Tactile + MULT Badge)
-            var actionPanel = CreateStyledBox(gamePanel.transform, "ActionButtons", Vector2.zero, Vector2.zero,
-                Color.white, Color.cyan);
-            if (_metalBox != null) { var apImg = actionPanel.GetComponent<Image>(); apImg.sprite = _metalBox; apImg.type = Image.Type.Sliced; }
+            // Action buttons (Loose directly on wooden table surface, no grey box!)
+            var actionPanel = CreatePanel(gamePanel.transform, "ActionButtons", AnchorPreset.BottomLeft, Vector2.zero);
             var apRT = actionPanel.GetComponent<RectTransform>();
-            apRT.anchorMin = new Vector2(0.77f, 0.02f); apRT.anchorMax = new Vector2(0.985f, 0.295f);
+            apRT.anchorMin = new Vector2(0.765f, 0.02f); apRT.anchorMax = new Vector2(0.985f, 0.355f);
             apRT.offsetMin = Vector2.zero; apRT.offsetMax = Vector2.zero;
             var apVL = actionPanel.AddComponent<VerticalLayoutGroup>();
-            apVL.spacing = 8;
-            apVL.childAlignment = TextAnchor.MiddleCenter;
+            apVL.spacing = 9;
+            apVL.childAlignment = TextAnchor.LowerCenter;
             apVL.childControlWidth = true;
             apVL.childControlHeight = true;
             apVL.childForceExpandWidth = true;
             apVL.childForceExpandHeight = false;
-            apVL.padding = new RectOffset(14, 14, 14, 14);
+            apVL.padding = new RectOffset(6, 6, 6, 6);
 
-            var envidoPreviewText = CreateTMPText(actionPanel.transform, "EnvidoPreview", "Envido: 0 pts", 13, TextAlignmentOptions.Center, FontStyles.Bold);
-            envidoPreviewText.color = new Color(0.45f, 0.88f, 1.0f);
-            envidoPreviewText.gameObject.AddComponent<LayoutElement>().preferredHeight = 20;
+            var envidoPreviewText = CreateTMPText(actionPanel.transform, "EnvidoPreview", "Envido: 0 pts", 16, TextAlignmentOptions.Center, FontStyles.Bold);
+            envidoPreviewText.color = new Color(0.45f, 0.90f, 1.0f);
+            AddShadow(envidoPreviewText.gameObject, Color.black, new Vector2(2, -2));
+            envidoPreviewText.gameObject.AddComponent<LayoutElement>().preferredHeight = 22;
 
-            var btnEnvido = CreateButtonInLayout(actionPanel.transform, "BtnEnvido", "¡ENVIDO!", new Color(0.14f, 0.48f, 0.92f), 42);
+            var btnEnvido = CreateButtonInLayout(actionPanel.transform, "BtnEnvido", "¡ENVIDO!", new Color(0.14f, 0.48f, 0.92f), 44);
+            var beTxt = btnEnvido.GetComponentInChildren<TMP_Text>();
+            if (_titleFont != null) beTxt.font = _titleFont; beTxt.fontSize = 20;
             var btnFlor = CreateButtonInLayout(actionPanel.transform, "BtnFlor", "¡FLOR!", new Color(0.58f, 0.22f, 0.82f), 40);
 
             // Truco button row with lateral MULT badge
@@ -734,22 +783,41 @@ namespace Truco.Editor
             trHL.spacing = 8; trHL.childControlWidth = true; trHL.childControlHeight = true;
             trHL.childForceExpandWidth = false; trHL.childForceExpandHeight = true;
             var trLE = trucoRow.AddComponent<LayoutElement>();
-            trLE.preferredHeight = 48; trLE.minHeight = 48; trLE.flexibleHeight = 0;
+            trLE.preferredHeight = 50; trLE.minHeight = 50; trLE.flexibleHeight = 0;
 
-            var btnTruco = CreateButtonInLayout(trucoRow.transform, "BtnTruco", "¡TRUCO!", new Color(0.90f, 0.24f, 0.14f), 48);
+            var btnTruco = CreateButtonInLayout(trucoRow.transform, "BtnTruco", "¡TRUCO!", new Color(0.90f, 0.24f, 0.14f), 50);
+            var btTxt = btnTruco.GetComponentInChildren<TMP_Text>();
+            if (_titleFont != null) btTxt.font = _titleFont; btTxt.fontSize = 22;
             var btLE = btnTruco.GetComponent<LayoutElement>();
             btLE.flexibleWidth = 1; btLE.minWidth = 120;
 
-            var multBadge = CreateButtonInLayout(trucoRow.transform, "MultBadge", "1x\nMULT", new Color(0.76f, 0.44f, 0.08f), 48);
+            var multBadge = CreateButtonInLayout(trucoRow.transform, "MultBadge", "1x\nMULT", new Color(0.76f, 0.44f, 0.08f), 50);
             var mbLE = multBadge.GetComponent<LayoutElement>();
             mbLE.preferredWidth = 68; mbLE.minWidth = 68; mbLE.flexibleWidth = 0;
-            Object.DestroyImmediate(multBadge.GetComponent<Button>()); // Keep crisp bright plaque look
+            Object.DestroyImmediate(multBadge.GetComponent<Button>());
             AddOutline(multBadge, new Color(1f, 0.85f, 0.30f, 0.9f), new Vector2(1.5f, -1.5f));
             var trucoMultBadgeText = multBadge.GetComponentInChildren<TMP_Text>();
             trucoMultBadgeText.fontSize = 13;
             trucoMultBadgeText.color = Color.white;
 
             var btnFold = CreateButtonInLayout(actionPanel.transform, "BtnFold", "IR SE AL MAZO", new Color(0.24f, 0.25f, 0.30f), 40);
+            var bfTxt = btnFold.GetComponentInChildren<TMP_Text>();
+            if (_titleFont != null) bfTxt.font = _titleFont; bfTxt.fontSize = 18;
+
+            // Big Callout Banner (center of screen for ¡TRUCO! / ¡ENVIDO! shouts)
+            var bigCalloutPanel = new GameObject("BigCalloutBanner");
+            bigCalloutPanel.transform.SetParent(gamePanel.transform, false);
+            var bcpRT = bigCalloutPanel.AddComponent<RectTransform>();
+            bcpRT.anchorMin = new Vector2(0.15f, 0.42f); bcpRT.anchorMax = new Vector2(0.85f, 0.62f);
+            bcpRT.offsetMin = Vector2.zero; bcpRT.offsetMax = Vector2.zero;
+            var bigCalloutText = CreateTMPText(bigCalloutPanel.transform, "BigCalloutText", "¡TRUCO!", 82, TextAlignmentOptions.Center, FontStyles.Bold);
+            if (_titleFont != null) bigCalloutText.font = _titleFont;
+            AddOutline(bigCalloutText.gameObject, new Color(0.05f, 0.02f, 0.01f, 1f), new Vector2(3, -3));
+            AddShadow(bigCalloutText.gameObject, Color.black, new Vector2(5, -6));
+            var bctRT = bigCalloutText.GetComponent<RectTransform>();
+            bctRT.anchorMin = Vector2.zero; bctRT.anchorMax = Vector2.one;
+            bctRT.offsetMin = Vector2.zero; bctRT.offsetMax = Vector2.zero;
+            bigCalloutPanel.SetActive(false);
             var handStakeText = CreateTMPText(actionPanel.transform, "HandStakeText", "", 11, TextAlignmentOptions.Center);
             handStakeText.gameObject.SetActive(false);
 
@@ -1099,8 +1167,8 @@ namespace Truco.Editor
                 "Figuras (10, 11, 12) valem <b>0</b> no Envido.\n\n" +
                 "<color=#C77DFF><b>¡FLOR! (3 CARTAS DO MESMO NAIPE)</b></color>\n" +
                 "Se todas as suas 3 cartas forem do mesmo naipe, você tem <b>FLOR</b>!\n" +
-                "• <b>Envido:</b> vale 2 pontos   |   <b>Real Envido:</b> vale 3 pontos\n" +
-                "• <b>Flor:</b> vale 4 pontos (e anula o Envido simples)!\n" +
+                "• <b>Envido:</b> vale 2 pontos   |   <b>Real Envido (+):</b> sobe para 5 pontos\n" +
+                "• <b>Flor:</b> vale 3 pontos (e anula o Envido simples)!\n" +
                 "Empates no Envido são vencidos por quem é o <b>Mano</b> (quem começa jogando).",
                 16, TextAlignmentOptions.TopLeft);
             var p1RT = p1Txt.GetComponent<RectTransform>();
@@ -1262,6 +1330,7 @@ namespace Truco.Editor
             var btnPauseSound = CreateButton(pauseContent.transform, "BtnPauseSound", "Som: ON", new Vector2(0, -62), new Vector2(280, 48), new Color(0.28f, 0.24f, 0.20f));
             var btnQuit = CreateButton(pauseContent.transform, "BtnQuitToTitle", "SAIR PARA O MENU", new Vector2(0, -130), new Vector2(280, 48), new Color(0.62f, 0.18f, 0.18f));
             pauseModal.SetActive(false);
+            rulesModal.transform.SetAsLastSibling();
 
             // ========= WIRE GameFlowController =========
             var gfcGo = new GameObject("GameFlowController");
@@ -1315,6 +1384,9 @@ namespace Truco.Editor
             SetField(tc, "_modLivesIcons", modLivesIcons);
             SetField(tc, "_deckCountText", deckCountText);
             SetField(tc, "_trucoMultBadgeText", trucoMultBadgeText);
+            SetField(tc, "_shakeRoot", gamePanel.GetComponent<RectTransform>());
+            SetField(tc, "_bigCalloutPanel", bigCalloutPanel);
+            SetField(tc, "_bigCalloutText", bigCalloutText);
             SetField(tc, "_playerHandContainer", playerHandGo.GetComponent<RectTransform>());
             SetField(tc, "_activeJokersContainer", activeJokersContainer.GetComponent<RectTransform>());
             SetField(tc, "_trickSlotPlayer0", trickPlayerSlots[0]);

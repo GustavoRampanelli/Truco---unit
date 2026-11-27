@@ -58,6 +58,7 @@ namespace Truco.Presentation
 
         private RunManager _run;
         private InputAction _pauseAction;
+        private bool _rulesOpenedFromPause;
 
         private void Awake()
         {
@@ -93,6 +94,7 @@ namespace Truco.Presentation
             _btnRules?.onClick.AddListener(() =>
             {
                 SoundManager.Instance?.PlayClick();
+                _rulesOpenedFromPause = false;
                 if (_rulesModal != null) _rulesModal.SetActive(true);
             });
             _btnToggleSound?.onClick.AddListener(() =>
@@ -107,6 +109,11 @@ namespace Truco.Presentation
             _btnCloseRules?.onClick.AddListener(() =>
             {
                 if (_rulesModal != null) _rulesModal.SetActive(false);
+                if (_rulesOpenedFromPause && _pauseModal != null)
+                {
+                    _pauseModal.SetActive(true);
+                    _rulesOpenedFromPause = false;
+                }
             });
             _btnResume?.onClick.AddListener(() =>
             {
@@ -115,6 +122,8 @@ namespace Truco.Presentation
             _btnPauseRules?.onClick.AddListener(() =>
             {
                 SoundManager.Instance?.PlayClick();
+                _rulesOpenedFromPause = true;
+                if (_pauseModal != null) _pauseModal.SetActive(false);
                 if (_rulesModal != null) _rulesModal.SetActive(true);
             });
             _btnPauseSound?.onClick.AddListener(() =>
@@ -263,6 +272,7 @@ namespace Truco.Presentation
             if (_tutorialModal != null) _tutorialModal.SetActive(false);
             if (_rulesModal != null) _rulesModal.SetActive(false);
             if (_pauseModal != null) _pauseModal.SetActive(false);
+            _rulesOpenedFromPause = false;
         }
 
         private void UpdateSoundLabel()

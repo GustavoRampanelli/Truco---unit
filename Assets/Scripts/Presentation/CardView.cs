@@ -19,7 +19,10 @@ namespace Truco.Presentation
         private bool _faceUp = true;
         private bool _interactable = true;
         private bool _isHovered;
+        private Vector3 _baseScale = Vector3.one;
         private Vector3 _targetScale = Vector3.one;
+        private Vector3 _baseEuler;
+        private Vector3 _targetEuler;
         private float _targetLiftY;
         private float _idlePhase;
         private RectTransform _rect;
@@ -33,10 +36,24 @@ namespace Truco.Presentation
             _idlePhase = UnityEngine.Random.Range(0f, Mathf.PI * 2f);
         }
 
+        public void SetHandPose(float scale, Vector3 eulerAngles)
+        {
+            _baseScale = Vector3.one * scale;
+            _targetScale = _baseScale;
+            _baseEuler = eulerAngles;
+            _targetEuler = eulerAngles;
+            if (_rect != null)
+            {
+                _rect.localScale = _baseScale;
+                _rect.localEulerAngles = _baseEuler;
+            }
+        }
+
         private void Update()
         {
             if (_rect == null) return;
             _rect.localScale = Vector3.Lerp(_rect.localScale, _targetScale, Time.unscaledDeltaTime * 14f);
+            _rect.localRotation = Quaternion.Lerp(_rect.localRotation, Quaternion.Euler(_targetEuler), Time.unscaledDeltaTime * 14f);
 
             // Subtle Balatro-style idle float + hover lift
             float idleBob = (_interactable && !_isHovered) ? Mathf.Sin(Time.unscaledTime * 2.2f + _idlePhase) * 3.5f : 0f;
@@ -107,7 +124,8 @@ namespace Truco.Presentation
             if (!interactable && _isHovered)
             {
                 _isHovered = false;
-                _targetScale = Vector3.one;
+                _targetScale = _baseScale;
+                _targetEuler = _baseEuler;
                 _targetLiftY = 0f;
             }
         }
@@ -128,14 +146,16 @@ namespace Truco.Presentation
         {
             if (!_interactable) return;
             _isHovered = true;
-            _targetScale = Vector3.one * 1.12f;
-            _targetLiftY = 18f;
+            _targetScale = _baseScale * 1.14f;
+            _targetEuler = new Vector3(-12f, 8f, 0f); // Fake 3D Balatro tilt on hover
+            _targetLiftY = 22f;
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
             _isHovered = false;
-            _targetScale = Vector3.one;
+            _targetScale = _baseScale;
+            _targetEuler = _baseEuler;
             _targetLiftY = 0f;
         }
 
